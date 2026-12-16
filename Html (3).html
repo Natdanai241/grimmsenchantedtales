@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#121833">
+<meta name="description" content="นิทานกริมม์ มหัศจรรย์พันเรื่อง — เกมการ์ดนักเล่านิทานแห่งป่าต้องมนตร์">
+<title>นิทานกริมม์ มหัศจรรย์พันเรื่อง — GRIMM’S ENCHANTED TALES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Sarabun:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{--forest:#1d3b2a;--mid:#121833;--burg:#6b1f2e;--gold:#d4a94e;--gold2:#f0d389;--parch:#f3e6c4;--ink:#2b1a10;--purple:#5b4372}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Sarabun',system-ui,sans-serif;color:var(--parch);background:#0a0d1c;background-image:radial-gradient(ellipse at 15% 0%,#2e2556 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,#1d3b2a 0%,transparent 60%),radial-gradient(ellipse at 50% 50%,#141a36,#070913);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 32% 8%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#ffe9a8 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 90% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 44% 40%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 6% 52%,#ffe9a8 50%,transparent)}
+#app{height:100dvh;width:100vw;position:relative}
+button{font-family:inherit}
+.scroll{height:100%;overflow-y:auto;padding:max(14px,env(safe-area-inset-top)) 12px 40px;-webkit-overflow-scrolling:touch}
+.panel{background:linear-gradient(#f7edd2,#e8d3a2);color:var(--ink);border-radius:14px;border:2px solid var(--gold);box-shadow:0 0 0 4px #0007,0 12px 34px #000a,inset 0 0 40px #b8925055;padding:16px;max-width:600px;margin:12px auto;position:relative}
+.panel::before{content:'❦';position:absolute;top:4px;left:10px;color:#a07a2a;font-size:18px}
+.panel::after{content:'❦';position:absolute;top:4px;right:10px;color:#a07a2a;font-size:18px;transform:scaleX(-1)}
+.panel h2{font-family:'Charm',serif;font-size:28px;margin:4px 0 10px;text-align:center;color:#5a1626}
+.panel h3{font-family:'Charm',serif;font-size:21px;margin:12px 0 6px;color:#5a1626}
+.panel p,.panel li{line-height:1.6;font-size:15px}
+.btn{font-size:16px;font-weight:700;padding:11px 16px;border-radius:12px;border:2px solid var(--gold);background:linear-gradient(#83283e,#4a1020);color:var(--parch);cursor:pointer;box-shadow:0 3px 0 #2a0810,0 4px 12px #0006;transition:transform .1s,filter .2s}
+.btn:active{transform:translateY(2px)}
+.btn.green{background:linear-gradient(#347a4e,#173a26);box-shadow:0 3px 0 #0b2014,0 4px 12px #0006}
+.btn.blue{background:linear-gradient(#3a4886,#1a2048);box-shadow:0 3px 0 #0d1028,0 4px 12px #0006}
+.btn.purple{background:linear-gradient(#73559a,#3a2858);box-shadow:0 3px 0 #1d1230,0 4px 12px #0006}
+.btn.ghost{background:#0b0a18b0}
+.btn.sm{font-size:13px;padding:6px 10px}
+.btn:disabled{opacity:.4;filter:grayscale(.7);cursor:not-allowed}
+.btn.on{background:linear-gradient(#d9b25a,#9a7426);color:#2a1a08}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.inp{width:100%;font-size:17px;padding:10px 12px;border-radius:10px;border:2px solid #b89250;background:#fffaf0;color:var(--ink);font-family:inherit;user-select:text;-webkit-user-select:text}
+.lbl{font-weight:700;margin:12px 0 6px;display:block;color:#5a1626}
+.note{font-size:13px;color:#5a4030;line-height:1.5}
+.titleBox{text-align:center;margin-top:10px}
+.titleBox h1{font-family:'Charm',serif;font-size:clamp(44px,12vw,72px);margin:0;line-height:1;background:linear-gradient(#fff3c4,#d4a94e 60%,#8a6420);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px #000)}
+.titleBox .sub{font-family:'Charm',serif;font-size:clamp(24px,6.5vw,36px);color:var(--gold2);text-shadow:0 2px 8px #000}
+.titleBox .en{font-family:'Cinzel Decorative',serif;font-size:13px;letter-spacing:3px;color:#c9b8e8;margin-top:6px}
+.orn{color:var(--gold);letter-spacing:8px}
+.fan{display:flex;justify-content:center;height:150px;margin:18px 0 8px;--w:78px}
+.fanc{margin:0 -14px;transform:rotate(var(--r)) translateY(var(--y));animation:floaty 4s ease-in-out infinite alternate}
+.fanc:nth-child(2n){animation-delay:-2s}
+@keyframes floaty{to{margin-top:-6px}}
+.menuBtns{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:10px auto}
+.foot{text-align:center;color:#c9b8e8;font-size:13px;margin-top:14px}
+.card{width:var(--w,64px);height:calc(var(--w,64px)*1.5);flex:0 0 auto;position:relative;border-radius:calc(var(--w,64px)*.1);background-size:cover;background-position:center;background-color:#222;border:2px solid #c9a24a;box-shadow:0 4px 10px #000a;transition:transform .15s,box-shadow .15s,opacity .2s;cursor:pointer;-webkit-user-drag:none}
+.card .n{position:absolute;left:50%;display:grid;place-items:center;border-radius:50%;font-family:'Cinzel Decorative',Georgia,serif;font-weight:700;line-height:1;pointer-events:none}
+.card .n.top{top:4%;transform:translateX(-50%);width:calc(var(--w,64px)*.5);height:calc(var(--w,64px)*.5);background:radial-gradient(circle at 35% 30%,#fffbe8,#f0d389 55%,#b8862a);color:#4a1020;font-size:calc(var(--w,64px)*.33);border:2px solid #6b4a12;box-shadow:0 2px 6px #000b}
+.card .n.bot{bottom:4%;transform:translateX(-50%) rotate(180deg);width:calc(var(--w,64px)*.36);height:calc(var(--w,64px)*.36);background:#141a33e6;color:var(--gold2);font-size:calc(var(--w,64px)*.22);border:1.5px solid #c9a24a}
+.card .nm{position:absolute;left:5%;right:5%;bottom:27%;text-align:center;font-size:calc(var(--w,64px)*.105);background:#0a0814c0;border-radius:4px;color:#f6ebcf;padding:1px 2px;display:none;line-height:1.25;pointer-events:none}
+.big .nm,.card.big .nm{display:block}
+.card.sel{transform:translateY(-11px);box-shadow:0 0 0 3px #fff3b0,0 0 18px 5px #f0d389}
+.card.play:not(.sel){box-shadow:0 0 0 2px #7fe0a0,0 0 10px #7fe0a0aa}
+.card.ins{animation:glowIns 1s infinite alternate}
+@keyframes glowIns{from{box-shadow:0 0 0 3px #b48cff,0 0 8px #b48cff}to{box-shadow:0 0 0 3px #e0ccff,0 0 22px #b48cff}}
+.card.dim{opacity:.4;filter:grayscale(.6);cursor:default}
+.card.taken{opacity:.18}
+.card.pickable{box-shadow:0 0 0 3px #7fe0ff,0 0 18px #7fe0ff;animation:bob .8s infinite alternate}
+@keyframes bob{to{transform:translateY(-6px)}}
+.card.enter{animation:showIn .55s ease-out both}
+@keyframes showIn{from{transform:translateY(50px) rotateY(90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.card.newcard{animation:recruitIn .9s ease-out}
+@keyframes recruitIn{0%{transform:translateY(-60px) scale(1.3);filter:brightness(2)}100%{transform:none;filter:none}}
+.game{height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.gbar{display:flex;align-items:center;gap:6px;padding:max(5px,env(safe-area-inset-top)) 8px 5px;background:linear-gradient(#1a1430f2,#0e0c1ccc);border-bottom:1px solid #d4a94e66;flex:0 0 auto}
+.gbar .t{font-family:'Charm',serif;font-size:19px;color:var(--gold2);white-space:nowrap}
+.gbar .rd{font-size:13px;white-space:nowrap}
+.gbar .r{margin-left:auto;display:flex;gap:4px;align-items:center}
+.warn{color:#ffb070;font-size:12px}
+.ib{background:#0007;border:1px solid #d4a94e88;color:var(--parch);border-radius:9px;padding:5px 8px;font-size:15px;cursor:pointer}
+.code{font-family:ui-monospace,monospace;letter-spacing:2px;background:var(--gold);color:#2a1a08;padding:2px 7px;border-radius:7px;font-weight:700;font-size:13px}
+.players{display:flex;gap:6px;padding:7px 6px 4px;overflow-x:auto;flex:0 0 auto}
+.pl{flex:1 1 0;min-width:108px;background:linear-gradient(#2a2148d0,#171230d0);border:1.5px solid #d4a94e55;border-radius:10px;padding:5px 7px;font-size:12px;position:relative;transition:all .3s}
+.pl.turn{border-color:var(--gold2);box-shadow:0 0 14px #f0d389aa;background:linear-gradient(#5e3d1cd8,#2a1a10d8)}
+.pl.me{border-style:dashed}
+.pl .pn{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .ps{white-space:nowrap}
+.pl .tag{position:absolute;top:-8px;right:6px;font-size:10px;background:var(--gold);color:#2a1a08;border-radius:6px;padding:0 5px;font-weight:700}
+.pl .tag.own{background:#b48cff}
+.mini{font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid var(--gold);background:#4a1020;color:var(--parch);margin-top:3px}
+.stage{flex:1 1 auto;min-height:0;margin:2px 8px;border-radius:16px;border:2px solid #d4a94e88;background:radial-gradient(ellipse at 50% 125%,#3a7a4a66,transparent 60%),radial-gradient(ellipse at 50% -10%,#5b437277,transparent 70%),#0b111ecc;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:6px}
+.stage::before{content:'';position:absolute;inset:5px;border:1px solid #d4a94e33;border-radius:12px;pointer-events:none}
+.stageLabel{font-size:13px;color:var(--gold2);text-align:center;padding:2px 8px;z-index:1}
+.stageCards{display:flex;gap:6px;align-items:flex-end;justify-content:center;width:100%;padding:10px 4px 4px;perspective:600px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:3px}
+.endTag{font-size:11px;font-weight:700;color:#7fe0ff;white-space:nowrap}
+.emptyStage{font-family:'Charm',serif;font-size:22px;color:#c9b8e8;opacity:.85;text-align:center;padding:10px}
+.center2p{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--gold2)}
+.tray{position:absolute;right:8px;bottom:8px;display:flex;gap:7px;align-items:center;background:#0a0814e8;border:1.5px solid var(--gold);border-radius:12px;padding:6px 8px;--w:50px;font-size:12px;z-index:3;max-width:60%}
+.setup{color:var(--parch);text-align:center;font-size:14px;line-height:1.6;padding:6px 12px;max-width:520px}
+.setup b{color:var(--gold2)}
+.info{min-height:34px;padding:3px 10px;font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.good{color:#9ff0b8}.bad{color:#ffb0a0}
+.actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 6px 4px;flex:0 0 auto}
+.actions .btn{font-size:14px;padding:8px 12px}
+.handHead{display:flex;justify-content:space-between;gap:8px;padding:2px 10px 0;font-size:12px;color:var(--gold2);flex:0 0 auto}
+.handWrap{flex:0 0 auto;overflow-x:auto;overflow-y:hidden;display:flex;padding:15px 6px 8px;background:linear-gradient(#0000,#0a0814dd);-webkit-overflow-scrolling:touch}
+.hand{display:flex;gap:5px;margin:0 auto;align-items:flex-end}
+.slot{flex:0 0 20px;height:calc(var(--w,64px)*1.5);border:2px dashed #b48cff;border-radius:8px;background:#b48cff22;color:#e0ccff;font-weight:700;font-size:16px;cursor:pointer;padding:0;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{background:#b48cff55}}
+.ov{position:fixed;inset:0;background:#05060fd8;display:flex;align-items:center;justify-content:center;z-index:50;padding:12px;animation:fade .4s}
+.ov .panel{max-height:92dvh;overflow:auto;width:100%}
+@keyframes fade{from{opacity:0}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{border-bottom:1px solid #b8925066;padding:6px 3px;text-align:center}
+.tbl th{color:#5a1626}
+.tbl tr.win td{background:#f0d38966;font-weight:700}
+.flash{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;background:linear-gradient(#2a1a40f2,#14102af2);border:2px solid var(--gold);color:var(--gold2);padding:10px 18px;border-radius:14px;font-size:17px;font-weight:700;text-align:center;pointer-events:none;animation:flashA 1.8s ease forwards;max-width:90vw}
+@keyframes flashA{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.coin{position:fixed;z-index:61;font-size:22px;font-weight:700;color:#ffe680;text-shadow:0 0 8px #000;pointer-events:none;animation:coinA 1.3s ease-out forwards}
+@keyframes coinA{0%{transform:translateY(20px) scale(.5);opacity:0}30%{transform:translateY(0) scale(1.3);opacity:1}100%{transform:translateY(-40px);opacity:0}}
+#toast{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:6px;pointer-events:none;width:max-content;max-width:92vw}
+.tst{background:#1a1430f4;border:1px solid var(--gold);padding:8px 14px;border-radius:10px;font-size:14px;animation:fade .25s;box-shadow:0 4px 14px #000a}
+.tst.bad{border-color:#ff8a70;color:#ffd0c4}
+.seat{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#fff8;margin:5px 0;border:1px solid #b8925088}
+.bigcode{font-family:ui-monospace,monospace;font-size:38px;letter-spacing:8px;text-align:center;color:#5a1626;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;--w:86px;justify-items:center}
+.gallery .cap{font-size:11px;text-align:center;color:var(--ink);margin-top:3px;max-width:92px}
+details{background:#fff7;border:1px solid #b8925088;border-radius:10px;padding:6px 10px;margin:6px 0}
+summary{font-weight:700;cursor:pointer;color:#5a1626;font-size:16px}
+.conf{position:fixed;top:-20px;z-index:55;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.tres{font-size:14px;padding:4px 0;border-bottom:1px dashed #b8925088}
+@media (max-height:520px){.gbar{padding:3px 6px}.gbar .t{font-size:16px}.players{padding:5px 6px 2px}.pl{padding:2px 6px;font-size:11px}.pl .pn{font-size:12px}.info{min-height:22px;font-size:12px}.actions .btn{padding:5px 10px;font-size:13px}.handWrap{padding:12px 6px 4px}.stageLabel{font-size:12px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<div id="modal"></div>
+<script>
+'use strict';
+/* ================= Utilities ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}catch(e){return Math.random();}};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function srng(s){return()=>(s=(s*16807)%2147483647)/2147483647;}
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+
+/* ================= Card data (45 unique pairs) ================= */
+const CARDS=[];(()=>{let k=0;for(let a=1;a<=10;a++)for(let b=a+1;b<=10;b++)CARDS.push({id:k++,a,b});})();
+const idOf=(x,y)=>CARDS.find(c=>c.a===Math.min(x,y)&&c.b===Math.max(x,y)).id;
+const META=[
+['หนูน้อยหมวกแดง','redhood','forest'],['หมาป่าใจร้าย','wolf','forest'],['หมาป่าหน้าประตูกระท่อม','wolf','cottage'],
+['สโนว์ไวท์กับแอปเปิลลึกลับ','snow','forest'],['แอปเปิลต้องสาป','apple','tower'],['คนแคระถือตะเกียง','dwarf','forest'],
+['คนแคระนักขุดอัญมณี','dwarf2','cottage'],['ซินเดอเรลล่า','cinder','ballroom'],['รองเท้าแก้ว','slipper','ballroom','#cdefff'],
+['แม่เลี้ยงใจร้าย','stepmother','castle'],['ราชินีกับกระจกวิเศษ','queenm','castle'],['กระจกวิเศษบนผนัง','mirror','tower'],
+['ฮันเซลกับเกรเทล','children','forest'],['บ้านขนมปังขิง','ginger','forest'],['แม่มดบ้านขนมหวาน','witch','cottage'],
+['แม่มดใต้แสงจันทร์','witch','tower'],['ราพันเซลบนหอคอย','tower','tower'],['เปียทองแห่งหอคอยป่า','tower','forest'],
+['เจ้าชายกบ','frog','pond'],['ลูกบอลทองคำในสระ','goldball','pond'],['รัมเปิลสติลสกิน','rumpel','cottage'],
+['จักรปั่นฟางเป็นทอง','wheel','castle'],['เจ้าหญิงนิทรา','sleeper','castle'],['ป่ากุหลาบหนาม','rose','forest'],
+['นายพรานต้องมนตร์','hunter','forest'],['นายพรานใต้แสงจันทร์','hunter','tower'],['รถม้าฟักทอง','carriage','ballroom','#e07a2a'],
+['รถม้าต้องคำสาป','carriage','forest','#6b4f8a'],['พระราชาผู้ทรงธรรม','king','castle'],['ราชินีแห่งจันทรา','queen','tower'],
+['อัศวินเงิน','knight','castle'],['นกฮูกแห่งป่าลึก','owl','forest'],['วงแหวนเห็ดวิเศษ','mushroom','forest'],
+['ห่านทองคำ','goose','cottage'],['อีกาทั้งเจ็ด','raven','tower'],['หมีแห่งป่าหิมะ','bear','forest'],
+['กุญแจทองคำ','key','castle'],['แสงภูตพรายในบึง','wisp','pond'],['นักดนตรีเมืองเบรเมิน','lute','cottage'],
+['เจ้าชายผู้กล้าหาญ','prince','ballroom'],['ต้นเฮเซลแห่งความหวัง','tree','pond'],['หอคอยหนามกุหลาบ','rose','tower'],
+['รองเท้าเต้นรำสิบสองคู่','slipper','castle','#e05a7a'],['ตะเกียงแห่งป่ามืด','wisp','forest'],['คนแคระทั้งเจ็ด','dwarfs','cottage']
+];
+const mk=(id,flip)=>{const c=CARDS[id];return flip?{id,t:c.b,o:c.a}:{id,t:c.a,o:c.b};};
+const flipHand=h=>h.slice().reverse().map(c=>({id:c.id,t:c.o,o:c.t}));
+
+/* ================= Original SVG illustrations ================= */
+function stars(r,n){let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(r()*100).toFixed(1)}" cy="${(r()*70).toFixed(1)}" r="${(r()*.9+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;return s;}
+function grad(id,a,b){return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}g"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient></defs><rect width="100" height="150" fill="url(#${id})"/>`;}
+function trees(c,arr){return arr.map(([x,y,h])=>`<path d="M${x} ${y-h*3}L${x-h*.55} ${y-h*1.4}H${x-h*.3}L${x-h*.8} ${y}H${x+h*.8}L${x+h*.3} ${y-h*1.4}H${x+h*.55}Z" fill="${c}"/>`).join('');}
+const BGS={
+ forest:(g,r)=>grad(g,'#0b1f17','#2a5a3c')+stars(r,10)+`<circle cx="76" cy="30" r="18" fill="url(#${g}g)"/><circle cx="76" cy="30" r="8" fill="#f8f0cc"/>`+trees('#0a1912',[[6,126,17],[20,132,12],[92,124,19],[80,134,12],[34,138,9],[64,140,9]])+`<rect y="134" width="100" height="16" fill="#0b1d14"/>`,
+ castle:(g,r)=>grad(g,'#0e1430','#34407a')+stars(r,16)+`<path d="M0 150V120h8v-6h4v6h6V96h-3l7-12 7 12h-3v24h10V104h4v-5h4v5h4v-5h4v5h4v16h10V92h-3l7-12 7 12h-3v28h6v-6h4v6h8V150Z" fill="#0b0f22"/><rect x="25" y="104" width="3" height="5" fill="#ffd56a"/><rect x="74" y="98" width="3" height="5" fill="#ffd56a"/>`,
+ ballroom:(g,r)=>grad(g,'#3a0c18','#7d2438')+`<path d="M0 150V60Q25 30 50 60Q75 30 100 60V150Z" fill="#5a1626" opacity=".7"/><circle cx="50" cy="18" r="24" fill="url(#${g}g)"/><path d="M38 14h24M42 20h16" stroke="#e8c35a" stroke-width="1.2"/>`+[30,40,50,60,70].map(x=>`<circle cx="${x}" cy="${x===50?24:20}" r="1.6" fill="#fff3b0"/>`).join('')+`<rect y="130" width="100" height="20" fill="#2a0810"/><path d="M0 130h100" stroke="#c9a24a" stroke-width="1"/>`,
+ cottage:(g,r)=>grad(g,'#221636','#6a4466')+stars(r,12)+`<path d="M0 118Q30 98 60 116T100 108V150H0Z" fill="#2e2440"/><path d="M0 132Q40 116 100 130V150H0Z" fill="#1d1830"/><rect x="80" y="104" width="13" height="10" fill="#3a2a3a"/><path d="M78 105l8.5-8 8.5 8z" fill="#4a2a2a"/><rect x="84" y="107" width="3" height="3" fill="#ffd56a"/>`,
+ pond:(g,r)=>grad(g,'#0b2533','#1f5a62')+stars(r,8)+`<ellipse cx="50" cy="130" rx="62" ry="18" fill="#123e4a"/><ellipse cx="50" cy="127" rx="44" ry="7" fill="#2a6a78" opacity=".5"/>`+[8,14,88,94].map(x=>`<path d="M${x} 146V${110+(x%3)*4}" stroke="#2a5a2a" stroke-width="1.6"/><ellipse cx="${x}" cy="${108+(x%3)*4}" rx="1.6" ry="4" fill="#6b4420"/>`).join(''),
+ tower:(g,r)=>grad(g,'#0c0d24','#33245a')+stars(r,24)+`<circle cx="22" cy="24" r="9" fill="#f4ecc4"/><circle cx="26" cy="21" r="8" fill="#0e0f28"/><path d="M0 150V136Q50 126 100 136V150Z" fill="#141028"/>`
+};
+const sparkle=(x,y,s)=>`<path d="M${x} ${y-s}L${x+s*.3} ${y-s*.3}L${x+s} ${y}L${x+s*.3} ${y+s*.3}L${x} ${y+s}L${x-s*.3} ${y+s*.3}L${x-s} ${y}L${x-s*.3} ${y-s*.3}Z" fill="#fff6c0"/>`;
+const roseAt=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#b3202a"/><path d="M${x-r*.6} ${y}Q${x} ${y-r*.9} ${x+r*.6} ${y}M${x-r*.3} ${y+r*.3}Q${x} ${y-r*.2} ${x+r*.4} ${y+r*.2}" stroke="#6a0c16" stroke-width=".8" fill="none"/>`;
+const HATS={
+ crown:()=>`<path d="M-8 -6L-8 -15L-4 -10L0 -17L4 -10L8 -15L8 -6Z" fill="#e8c35a" stroke="#7a5a1a" stroke-width=".6"/><circle cx="0" cy="-9" r="1.4" fill="#c22"/>`,
+ hood:c=>`<path d="M-12 7Q-14 -15 0 -14Q14 -15 12 7Q9 -7 0 -8Q-9 -7 -12 7Z" fill="${c}"/>`,
+ pointy:c=>`<path d="M-13 -4H13L3 -30Z" fill="${c}"/><path d="M-13 -4H13" stroke="#0005" stroke-width="2"/>`,
+ helmet:()=>`<path d="M-9.5 1Q-10 -13 0 -13Q10 -13 9.5 1V-2H-9.5Z" fill="#b8c0cc"/><path d="M-8 -3H8" stroke="#555" stroke-width="1.5"/><path d="M0 -13Q6 -22 12 -17" stroke="#c33" stroke-width="2.5" fill="none"/>`,
+ cap:c=>`<path d="M-9.5 -3Q0 -16 9.5 -3Z" fill="${c}"/><path d="M5 -9Q12 -20 16 -15" stroke="#e8d070" stroke-width="1.5" fill="none"/>`,
+ bow:c=>`<path d="M0 -9L-7 -14V-5Z M0 -9L7 -14V-5Z" fill="${c}"/>`,
+ bun:c=>`<circle cx="0" cy="-12" r="5" fill="${c}"/><path d="M-9 -2Q-10 -11 0 -11Q10 -11 9 -2Z" fill="${c}"/>`
+};
+const ITEMS={
+ apple:`<circle cx="15" cy="25" r="5" fill="#d0242e"/><path d="M15 20q2-4 5-3" stroke="#3a6" stroke-width="1.5" fill="none"/>`,
+ lantern:`<circle cx="15" cy="30" r="11" fill="#ffd56a" opacity=".3"/><rect x="11.5" y="25" width="7" height="9" rx="1.5" fill="#ffcf4a" stroke="#5a3a10"/><path d="M15 25v-4" stroke="#5a3a10"/>`,
+ bow:`<path d="M16 6Q27 26 16 46" stroke="#6b4420" stroke-width="2" fill="none"/><path d="M16 6V46" stroke="#ddd" stroke-width=".6"/>`,
+ sword:`<path d="M15 30V3" stroke="#dfe6ee" stroke-width="2.4"/><path d="M11 30h8" stroke="#c9a24a" stroke-width="2"/>`,
+ wand:`<path d="M14 28L22 12" stroke="#c9a24a" stroke-width="1.5"/><path d="M22 6l1.5 4 4 .5-3 2.5 1 4-3.5-2-3.5 2 1-4-3-2.5 4-.5z" fill="#fff6b0"/>`,
+ basket:`<rect x="9" y="26" width="13" height="8" rx="2" fill="#8a5a2b"/><path d="M10 26Q15.5 18 21 26" stroke="#8a5a2b" fill="none" stroke-width="1.4"/>`,
+ mirror:`<ellipse cx="17" cy="19" rx="6" ry="8" fill="#bfe3f0" stroke="#d4a94e" stroke-width="1.5"/><path d="M17 27v8" stroke="#d4a94e" stroke-width="2"/>`,
+ broom:`<path d="M6 46L22 6" stroke="#6b4420" stroke-width="2"/><path d="M2 42L10 48L3 52Z" fill="#c9a24a"/>`,
+ spindle:`<path d="M15 12V40" stroke="#8a5a2b" stroke-width="1.5"/><ellipse cx="15" cy="26" rx="4" ry="6" fill="#e8c35a"/>`,
+ pick:`<path d="M13 40L20 12" stroke="#6b4420" stroke-width="2"/><path d="M11 14Q20 6 29 12" stroke="#aab" stroke-width="2.2" fill="none"/>`
+};
+function fig(o,tx,ty,sc){const sk=o.skin||'#f1d2b4',d=o.dress;let s=`<g transform="translate(${tx} ${ty}) scale(${sc})">`;
+ if(o.cape)s+=`<path d="M-9 5L-21 48H21L9 5Z" fill="${o.cape}"/>`;
+ if(o.hair)s+=`<path d="M-9.5 2Q-11 -11 0 -11Q11 -11 9.5 2L${o.long?'11 28H-11':'9 9H-9'}Z" fill="${o.hair}"/>`;
+ s+=`<path d="M-6 6L-16 48H16L6 6Z" fill="${d}"/>`;
+ if(o.skirt)s+=`<path d="M-10 24L-16 48H16L10 24Z" fill="${o.skirt}"/>`;
+ s+=`<path d="M-6 10L-13 27M6 10L13 25" stroke="${d}" stroke-width="4" stroke-linecap="round"/><circle cx="-13" cy="27" r="2.2" fill="${sk}"/><circle cx="13" cy="25" r="2.2" fill="${sk}"/>`;
+ s+=`<circle r="8" fill="${sk}"/><circle cx="-3" cy="0" r="1.1" fill="#2a1a10"/><circle cx="3" cy="0" r="1.1" fill="#2a1a10"/><path d="M-2 4Q0 5.5 2 4" stroke="#8a3a2a" stroke-width=".8" fill="none"/>`;
+ if(o.beard)s+=`<path d="M-7 2Q0 22 7 2Q0 6 -7 2Z" fill="${o.beard}"/>`;
+ if(o.hat&&HATS[o.hat])s+=HATS[o.hat](o.hatC||'#333');
+ if(o.item&&ITEMS[o.item])s+=ITEMS[o.item];
+ return s+'</g>';}
+const FG={
+ redhood:{dress:'#a51d2a',cape:'#c0202e',hat:'hood',hatC:'#cf2a36',item:'basket'},
+ snow:{dress:'#2a4aa0',skirt:'#e8c84a',hair:'#1a1010',hat:'bow',hatC:'#d22',item:'apple'},
+ cinder:{dress:'#8fc0e8',hair:'#e6c26a',long:1,hat:'bow',hatC:'#5a90d0',item:'wand'},
+ stepmother:{dress:'#2f4a3a',cape:'#4a1a3a',hat:'bun',hatC:'#777',skin:'#e8cdb0'},
+ queenm:{dress:'#3a2a6a',cape:'#1a1238',hat:'crown',hair:'#111',long:1,item:'mirror'},
+ queen:{dress:'#c8d4f0',cape:'#4a5a9a',hat:'crown',hair:'#e8e0d0',long:1,item:'wand'},
+ king:{dress:'#7a1a2a',cape:'#b03040',hat:'crown',beard:'#ddd',item:'wand'},
+ prince:{dress:'#2a4a8a',cape:'#8a1a2a',hat:'crown',hair:'#6b4420',item:'sword'},
+ knight:{dress:'#8a95a8',cape:'#2a3a7a',hat:'helmet',item:'sword'},
+ hunter:{dress:'#2e4a2a',cape:'#3e5e32',hat:'cap',hatC:'#5a4a2a',beard:'#6b4420',item:'bow'},
+ witch:{dress:'#2a2238',cape:'#3a2a50',hat:'pointy',hatC:'#1a1528',skin:'#a8c890',hair:'#ccc',item:'broom'},
+ dwarf:{dress:'#7a4a2a',hat:'pointy',hatC:'#b3302a',beard:'#eee',item:'lantern',sc:.82,ty:70},
+ dwarf2:{dress:'#3a5a7a',hat:'pointy',hatC:'#2e6b3a',beard:'#d8c8a0',item:'pick',sc:.82,ty:70},
+ rumpel:{dress:'#6b3a1a',hat:'pointy',hatC:'#8a2a2a',beard:'#a0522d',item:'spindle',sc:.78,ty:72}
+};
+const MOT={
+ wolf:()=>`<path d="M30 66L34 40L46 58Z M70 66L66 40L54 58Z" fill="#4e5562"/><path d="M33 62L35 47L43 59Z M67 62L65 47L57 59Z" fill="#c98a8a"/><ellipse cx="50" cy="74" rx="22" ry="20" fill="#646c7a"/><path d="M38 80Q50 112 62 80Z" fill="#8c94a2"/><ellipse cx="42" cy="70" rx="3.5" ry="2.6" fill="#ffd34d"/><ellipse cx="58" cy="70" rx="3.5" ry="2.6" fill="#ffd34d"/><circle cx="42" cy="70" r="1.2" fill="#111"/><circle cx="58" cy="70" r="1.2" fill="#111"/><ellipse cx="50" cy="90" rx="4" ry="3" fill="#1a1a1a"/><path d="M44 98l2 4 2-4 2 4 2-4 2 4 2-4" stroke="#fff" stroke-width="1" fill="none"/>`,
+ apple:()=>`<circle cx="44" cy="80" r="17" fill="#b81a26"/><circle cx="56" cy="80" r="17" fill="#d42a34"/><path d="M50 64q3-10 8-12" stroke="#5a3a1a" stroke-width="2.5" fill="none"/><path d="M52 60q12-8 16 2q-10 4-16-2z" fill="#3a8a3a"/><ellipse cx="42" cy="74" rx="4" ry="6" fill="#fff" opacity=".4"/>`+sparkle(28,58,4)+sparkle(74,96,3)+`<path d="M38 90q12 8 24 0" stroke="#5b437299" stroke-width="2" fill="none"/>`,
+ slipper:(g,k)=>`<path d="M22 98Q22 86 36 88L60 74Q72 68 76 80L78 98Q62 102 50 98Q40 104 22 98Z" fill="${k}" opacity=".9" stroke="#fff" stroke-width="1.2"/><path d="M71 96L73 110" stroke="${k}" stroke-width="4" stroke-linecap="round"/><path d="M30 92Q44 84 58 80" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>`+sparkle(30,70,4)+sparkle(70,58,5)+sparkle(84,90,3),
+ mirror:()=>`<ellipse cx="50" cy="76" rx="22" ry="30" fill="#c9a24a" stroke="#7a5a1a" stroke-width="1.5"/><ellipse cx="50" cy="76" rx="17" ry="25" fill="#7fb8d0"/><path d="M42 70q3-3 6 0M52 70q3-3 6 0" stroke="#e8f6ff" stroke-width="1.5" fill="none"/><path d="M44 84q6 4 12 0" stroke="#e8f6ff" stroke-width="1.5" fill="none"/><path d="M47 44l3-6 3 6z" fill="#e8c35a"/>`+sparkle(28,52,3)+sparkle(74,100,3),
+ ginger:()=>`<path d="M20 82L50 52L80 82Z" fill="#f5ead0"/><path d="M24 82L50 57L76 82" stroke="#e05a8a" stroke-width="3" fill="none" stroke-dasharray="3 2"/><rect x="28" y="80" width="44" height="32" fill="#a5642c"/><path d="M28 88h44M28 100h44" stroke="#f5ead0" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="44" y="94" width="12" height="18" rx="6" fill="#5a2a10"/><circle cx="36" cy="93" r="4" fill="#ffd56a"/><circle cx="64" cy="93" r="4" fill="#ffd56a"/><circle cx="50" cy="70" r="4" fill="#e05a8a"/><path d="M14 114V98a4 4 0 0 1 8 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 114V98a4 4 0 0 1 8 0" stroke="#e0303a" stroke-width="3" stroke-dasharray="2 2" fill="none"/><path d="M84 114V96" stroke="#fff" stroke-width="1.5"/><circle cx="84" cy="94" r="5" fill="#6ac0e0"/>`,
+ tower:()=>`<rect x="40" y="46" width="22" height="68" fill="#8d8470"/><path d="M40 62h22M40 78h22M40 94h22" stroke="#6d6450" stroke-width="1"/><path d="M36 48L51 26L66 48Z" fill="#6b1f2e"/><rect x="46" y="53" width="10" height="13" rx="5" fill="#ffd56a"/><circle cx="51" cy="59" r="3" fill="#f1d2b4"/><path d="M53 65Q45 80 55 92Q46 104 52 118" stroke="#e8c35a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 112q-6-14 2-26M64 108q6-12-2-22" stroke="#2f6a30" stroke-width="2" fill="none"/>`,
+ frog:()=>`<ellipse cx="50" cy="106" rx="30" ry="6" fill="#2a6a3a"/><ellipse cx="50" cy="92" rx="22" ry="14" fill="#4a9a3a"/><circle cx="40" cy="79" r="7" fill="#5ab04a"/><circle cx="60" cy="79" r="7" fill="#5ab04a"/><circle cx="40" cy="79" r="3" fill="#111"/><circle cx="60" cy="79" r="3" fill="#111"/><path d="M38 96Q50 104 62 96" stroke="#1a3a12" fill="none" stroke-width="1.5"/><path d="M41 71L41 62L46 67L50 60L54 67L59 62L59 71Z" fill="#e8c35a" stroke="#7a5a1a" stroke-width=".6"/>`,
+ goldball:g=>`<ellipse cx="38" cy="106" rx="22" ry="6" fill="#2f7a3a"/><ellipse cx="70" cy="112" rx="14" ry="4" fill="#3a8a3a"/><circle cx="50" cy="80" r="24" fill="url(#${g}g)"/><circle cx="50" cy="80" r="12" fill="#e8b83a" stroke="#fff3b0" stroke-width="1.5"/><ellipse cx="46" cy="76" rx="3" ry="4" fill="#fff8d0" opacity=".7"/><path d="M30 98q20 6 40 0" stroke="#7fd0e0" stroke-width="1" fill="none"/>`,
+ wheel:()=>{let s=`<circle cx="58" cy="70" r="20" fill="none" stroke="#7a4a20" stroke-width="3"/>`;for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=`<path d="M58 70L${(58+20*Math.cos(a)).toFixed(1)} ${(70+20*Math.sin(a)).toFixed(1)}" stroke="#7a4a20" stroke-width="1.5"/>`;}return s+`<circle cx="58" cy="70" r="3" fill="#7a4a20"/><path d="M32 112L46 86L72 112M46 86L58 70" stroke="#5a3a18" stroke-width="3" fill="none"/><path d="M24 80Q32 60 46 66" stroke="#e8c35a" stroke-width="2" fill="none"/><ellipse cx="22" cy="98" rx="6" ry="8" fill="#e8c35a"/><path d="M64 114q6-10 12 0q6-10 12 0z" fill="#d8b860"/>`+sparkle(22,84,3);},
+ sleeper:()=>`<path d="M18 96h64v14h-64z" fill="#6b1f2e"/><path d="M18 96v-14q0-6 6-6h4v20z" fill="#4a1a20"/><rect x="22" y="86" width="16" height="10" rx="4" fill="#f3e6c4"/><circle cx="32" cy="86" r="6" fill="#f1d2b4"/><path d="M26 84q6-10 12 0" fill="#e6c26a"/><path d="M28 80l2-4 2 3 2-3 2 3 2-3v4z" fill="#e8c35a"/><path d="M36 92q22-10 44 2v4h-44z" fill="#d8a8c8"/><path d="M48 66h6l-6 6h6M58 54h8l-8 8h8" stroke="#f3e6c4" stroke-width="1.4" fill="none"/>`+roseAt(16,114,4)+roseAt(84,112,4)+roseAt(76,70,3),
+ rose:()=>`<path d="M20 120Q30 90 22 64Q40 80 50 50Q60 80 78 62Q70 90 80 120" stroke="#2a5a2a" stroke-width="3" fill="none"/><path d="M26 100l-4-2M30 80l4-3M44 66l-3-3M58 66l3-3M72 84l4 1M76 104l4-2" stroke="#2a5a2a" stroke-width="2"/>`+roseAt(22,64,5)+roseAt(50,50,6)+roseAt(78,62,5)+roseAt(36,88,4)+roseAt(64,90,4)+roseAt(50,106,5),
+ carriage:(g,k)=>`<ellipse cx="50" cy="82" rx="28" ry="22" fill="${k}"/><path d="M50 60v44M36 62q-8 20 0 40M64 62q8 20 0 40" stroke="#0004" stroke-width="2" fill="none"/><rect x="43" y="72" width="14" height="14" rx="3" fill="#ffd56a"/><path d="M50 60q2-8 8-10" stroke="#3a6a2a" stroke-width="3" fill="none"/><circle cx="30" cy="104" r="9" fill="none" stroke="#e8c35a" stroke-width="2.5"/><circle cx="70" cy="104" r="9" fill="none" stroke="#e8c35a" stroke-width="2.5"/><path d="M21 104h18M30 95v18M61 104h18M70 95v18" stroke="#e8c35a" stroke-width="1"/>`,
+ owl:()=>`<path d="M14 113H86" stroke="#3a2a1a" stroke-width="4" stroke-linecap="round"/><path d="M50 112Q22 110 28 78Q30 54 50 54Q70 54 72 78Q78 110 50 112Z" fill="#7a5a3a"/><path d="M32 58L36 46L42 56Z M68 58L64 46L58 56Z" fill="#7a5a3a"/><circle cx="41" cy="72" r="8" fill="#f3e6c4"/><circle cx="59" cy="72" r="8" fill="#f3e6c4"/><circle cx="41" cy="72" r="4.5" fill="#ffb02a"/><circle cx="59" cy="72" r="4.5" fill="#ffb02a"/><circle cx="41" cy="72" r="2" fill="#111"/><circle cx="59" cy="72" r="2" fill="#111"/><path d="M47 80L50 86L53 80Z" fill="#e8a83a"/><path d="M38 92q4 3 8 0M46 99q4 3 8 0M54 92q4 3 8 0" stroke="#a07a52" fill="none"/>`,
+ mushroom:g=>{const m=(x,y,s,c)=>`<rect x="${x-3*s}" y="${y}" width="${6*s}" height="${12*s}" rx="${2*s}" fill="#f3e6c4"/><path d="M${x-12*s} ${y+1}Q${x} ${y-16*s} ${x+12*s} ${y+1}Z" fill="${c}"/><circle cx="${x-4*s}" cy="${y-5*s}" r="${1.8*s}" fill="#fff"/><circle cx="${x+4*s}" cy="${y-4*s}" r="${1.4*s}" fill="#fff"/>`;return `<ellipse cx="50" cy="108" rx="36" ry="8" fill="#7fe0a033"/>`+m(28,96,.8,'#c0303a')+m(72,96,.8,'#8a3aa0')+m(50,84,1.3,'#d0303a')+m(38,104,.6,'#e0803a')+m(62,104,.6,'#c0303a')+[[30,70],[70,64],[56,58],[22,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="url(#${g}g)"/><circle cx="${x}" cy="${y}" r="1.2" fill="#eaffc0"/>`).join('');},
+ goose:()=>`<ellipse cx="54" cy="90" rx="24" ry="15" fill="#e8b83a"/><path d="M36 88Q30 60 40 56Q48 54 46 64Q42 76 48 84" fill="#e8b83a"/><circle cx="41" cy="58" r="6" fill="#f0c84a"/><path d="M35 58l-7 2 7 2z" fill="#e07a2a"/><circle cx="40" cy="57" r="1.1" fill="#111"/><path d="M58 84q10-6 18 4" stroke="#c9982a" stroke-width="1.5" fill="none"/><ellipse cx="66" cy="110" rx="6" ry="4.5" fill="#ffe680"/>`+sparkle(76,66,4)+sparkle(24,96,3),
+ raven:()=>{let s=`<path d="M28 92Q40 70 58 74L72 66L66 77Q78 88 70 100Q56 106 44 101L28 110L35 97Z" fill="#141018"/><circle cx="61" cy="77" r="1.6" fill="#ffd56a"/>`;[[18,48],[32,40],[48,46],[64,38],[80,48],[86,62]].forEach(([x,y])=>{s+=`<path d="M${x-4} ${y}q4-4 8 0q4-4 8 0" stroke="#141018" stroke-width="1.6" fill="none"/>`;});return s;},
+ bear:()=>`<circle cx="34" cy="62" r="8" fill="#6b4420"/><circle cx="66" cy="62" r="8" fill="#6b4420"/><circle cx="50" cy="80" r="22" fill="#7a5030"/><ellipse cx="50" cy="90" rx="10" ry="8" fill="#c9a070"/><ellipse cx="50" cy="86" rx="4" ry="3" fill="#1a1010"/><circle cx="42" cy="76" r="2.4" fill="#111"/><circle cx="58" cy="76" r="2.4" fill="#111"/><path d="M41 58L41 50L45.5 54L50 47L54.5 54L59 50L59 58Z" fill="#e8c35a"/>`+[[20,100],[80,96],[26,70],[78,74],[16,84]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join(''),
+ key:g=>`<circle cx="50" cy="66" r="30" fill="url(#${g}g)"/><circle cx="50" cy="56" r="12" fill="none" stroke="#e8c35a" stroke-width="5"/><path d="M50 68V112" stroke="#e8c35a" stroke-width="5"/><path d="M50 98h10M50 106h8" stroke="#e8c35a" stroke-width="5"/><circle cx="50" cy="56" r="4" fill="#b3202a"/>`+sparkle(74,80,4),
+ wisp:g=>[[30,70,1],[62,60,1.2],[48,90,.9],[74,98,.8],[24,100,.7]].map(([x,y,s])=>`<circle cx="${x}" cy="${y}" r="${12*s}" fill="url(#${g}g)"/><circle cx="${x}" cy="${y}" r="${2.6*s}" fill="#e0fff4"/>`).join('')+`<path d="M50 116V96" stroke="#3a2a1a" stroke-width="2"/><rect x="46" y="88" width="8" height="9" rx="2" fill="#ffcf4a" stroke="#5a3a10"/>`,
+ lute:()=>`<ellipse cx="46" cy="92" rx="16" ry="20" fill="#a0602a"/><circle cx="46" cy="90" r="5" fill="#3a1a0a"/><path d="M54 76L76 44" stroke="#6b3a1a" stroke-width="5"/><path d="M42 108L72 46M46 108L74 47" stroke="#f3e6c4" stroke-width=".5"/><path d="M22 62V50l8-2v12" stroke="#f3e6c4" fill="none" stroke-width="1.5"/><circle cx="20" cy="62" r="2.5" fill="#f3e6c4"/><circle cx="28" cy="60" r="2.5" fill="#f3e6c4"/><path d="M80 80V70" stroke="#f3e6c4" stroke-width="1.5"/><circle cx="78" cy="80" r="2.5" fill="#f3e6c4"/>`,
+ tree:()=>`<path d="M47 116L49 82L44 72M51 82L58 70" stroke="#5a3a1a" stroke-width="5" fill="none"/><circle cx="50" cy="62" r="22" fill="#3a7a3a"/><circle cx="34" cy="72" r="12" fill="#2f6a30"/><circle cx="66" cy="72" r="12" fill="#2f6a30"/><path d="M24 44q4-4 8 0q4-4 8 0M58 38q4-4 8 0q4-4 8 0M70 54q3-3 6 0q3-3 6 0" stroke="#fff" stroke-width="1.6" fill="none"/>`+sparkle(44,60,3)+sparkle(60,74,2.5),
+ dwarfs:()=>{let s='';const cs=['#b3302a','#2e6b3a','#3a5aa0','#c98a2a','#6b3a8a','#a0602a','#2a8a8a'];for(let i=0;i<7;i++){const x=14+i*12,y=86+(i%2?8:0);s+=`<path d="M${x-5} ${y+4}L${x-7} ${y+20}H${x+7}L${x+5} ${y+4}Z" fill="#6b4420"/><circle cx="${x}" cy="${y}" r="4.5" fill="#f1d2b4"/><path d="M${x-4} ${y+1}Q${x} ${y+11} ${x+4} ${y+1}Z" fill="#eee"/><path d="M${x-6} ${y-2}H${x+6}L${x+1} ${y-15}Z" fill="${cs[i]}"/>`;}return s;},
+ children:()=>fig({dress:'#3a6a3a',hair:'#c9a24a',hat:'cap',hatC:'#6b4420'},36,72,.74)+fig({dress:'#a0303a',skirt:'#e8d8b0',hair:'#e6c26a',long:1,hat:'bow',hatC:'#fff'},64,72,.74)+[[20,112],[28,116],[78,114],[86,118]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#e8d8b0"/>`).join('')
+};
+function motif(mo,g,k){const f=FG[mo];if(f)return fig(f,f.tx||50,f.ty||62,f.sc||1);return MOT[mo]?MOT[mo](g,k):'';}
+const ART={};
+function artURL(id){if(ART[id])return ART[id];const [,mo,bg,k]=META[id];const g='c'+id;const r=srng(id*7919+13);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice">${BGS[bg](g,r)}${motif(mo,g,k)}<rect x="3" y="3" width="94" height="144" rx="6" fill="none" stroke="#d4a94e" stroke-width="1.2" opacity=".85"/></svg>`;
+ return ART[id]='data:image/svg+xml,'+encodeURIComponent(svg);}
+function cardHTML(c,cls='',extra=''){return `<div class="card ${cls}" draggable="false" style="background-image:url('${artURL(c.id)}')" ${extra}><div class="n top">${c.t}</div><div class="n bot">${c.o}</div><div class="nm">${META[c.id][0]}</div></div>`;}
+
+/* ================= Rules logic ================= */
+function comboOf(cs){const n=cs.length;if(!n)return null;const v=cs.map(c=>c.t);if(n===1)return {n:1,type:1,low:v[0]};
+ if(v.every(x=>x===v[0]))return {n,type:1,low:v[0]};let up=true,dn=true;
+ for(let i=1;i<n;i++){if(v[i]!==v[i-1]+1)up=false;if(v[i]!==v[i-1]-1)dn=false;}
+ if(up||dn)return {n,type:0,low:Math.min(v[0],v[n-1])};return null;}
+function beats(a,b){if(!a)return false;if(!b)return true;if(a.n!==b.n)return a.n>b.n;if(a.type!==b.type)return a.type>b.type;return a.low>b.low;}
+function legalShows(h,actAn){const out=[],n=h.length;
+ for(let s=0;s<n;s++){let kind=0;for(let L=1;s+L<=n;L++){
+  if(L>1){const a=h[s+L-2].t,b=h[s+L-1].t;const k=b===a?1:b===a+1?2:b===a-1?3:-1;if(L===2)kind=k;else if(k!==kind)kind=-1;if(kind<0)break;}
+  const an=L===1?{n:1,type:1,low:h[s].t}:{n:L,type:kind===1?1:0,low:kind===1?h[s].t:Math.min(h[s].t,h[s+L-1].t)};
+  if(beats(an,actAn))out.push({s,len:L,an});}}
+ return out;}
+function descCombo(an,cs){const v=cs.map(c=>c.t);if(an.n===1)return `การ์ดเดี่ยว เลข ${v[0]}`;if(an.type===1)return `ชุดเลขเหมือน ${an.n} ใบ (เลข ${v[0]})`;return `ชุดเลขเรียง ${an.n} ใบ (${v[0]}→${v[v.length-1]})`;}
+function whyNot(an,act){if(an.n<act.n)return `ต้องใช้การ์ดอย่างน้อย ${act.n} ใบ (มากกว่าชนะเสมอ) หรือเท่ากันแต่แข็งแกร่งกว่า`;if(an.type<act.type)return 'เมื่อจำนวนใบเท่ากัน ชุดเลขเหมือนชนะชุดเลขเรียง';return `เลขต่ำสุดต้องมากกว่า ${act.low} (เท่ากันไม่ถือว่าชนะ)`;}
+function deckFor(n){let d=CARDS.map(c=>c.id);if(n===3)d=d.filter(i=>CARDS[i].b!==10);else if(n===2||n===4)d=d.filter(i=>!(CARDS[i].a===9&&CARDS[i].b===10));return d;}
+const okRange=(h,s,len)=>Number.isInteger(s)&&Number.isInteger(len)&&len>=1&&s>=0&&s+len<=h.length;
+const LOG=(S,m)=>{S.log.push(m);if(S.log.length>60)S.log.shift();};
+const OK={ok:true};const E=err=>({ok:false,err});
+function winnersOf(ps){const mx=Math.max(...ps.map(p=>p.total));return ps.map((p,i)=>i).filter(i=>ps[i].total===mx);}
+
+const Engine={
+ newMatch(cfg){const n=cfg.length;return {n,round:0,totalRounds:n===2?2:n,first:Math.floor(rnd()*n),
+  players:cfg.map(c=>({name:c.name,bot:!!c.bot,diff:c.diff||'normal',remote:!!c.remote,online:true,takeover:false,hand:[],captured:0,chips:0,ssUsed:false,oriented:false,total:0,hist:[]})),
+  phase:'setup',turn:0,start:0,active:{cards:[],owner:-1},recruits:0,center:0,cont:-1,setAside:[],moves:0,log:[],ev:null,result:null};},
+ startRound(S){S.round++;const n=S.n;let hands;
+  if(n===2){const pool=S.round===1?shuffle(deckFor(2)):shuffle(S.setAside.slice());hands=[pool.slice(0,11),pool.slice(11,22)];S.setAside=S.round===1?pool.slice(22):[];}
+  else{const pool=shuffle(deckFor(n));const per={3:12,4:11,5:9}[n];hands=S.players.map((_,i)=>pool.slice(i*per,(i+1)*per));}
+  S.players.forEach((p,i)=>{p.hand=hands[i].map(id=>mk(id,rnd()<.5));p.captured=0;p.chips=n===2?3:0;p.ssUsed=false;p.oriented=false;});
+  S.start=(S.first+S.round-1)%n;S.turn=S.start;S.active={cards:[],owner:-1};S.recruits=0;S.center=0;S.cont=-1;S.phase='orient';S.result=null;
+  S.ev={type:'round',round:S.round};LOG(S,`🌙 เริ่มรอบที่ ${S.round} — แจกการ์ดและเลือกทิศทางมือ`);},
+ act(S,seat,a){const P=S.players[seat];if(!P||!a||typeof a!=='object')return E('คำสั่งไม่ถูกต้อง');
+  if(a.type==='orient'){if(S.phase!=='orient')return E('ไม่ใช่ช่วงเลือกทิศทางมือ (หมุนมือได้ครั้งเดียวก่อนเริ่มรอบ)');if(P.oriented)return E('คุณเลือกทิศทางมือไปแล้ว');
+   if(a.flip)P.hand=flipHand(P.hand);P.oriented=true;S.ev={type:'orient',seat};
+   if(S.players.every(p=>p.oriented)){S.phase='play';LOG(S,`▶ รอบที่ ${S.round}: ${S.players[S.turn].name} เริ่มก่อน`);S.ev={type:'begin',seat:S.turn};}
+   return OK;}
+  if(a.type==='next'){if(S.phase!=='roundEnd')return E('รอบยังไม่จบ');if(seat!==0)return E('รอโฮสต์เริ่มรอบถัดไป');
+   if(S.round>=S.totalRounds){S.phase='gameEnd';S.ev={type:'gameEnd'};LOG(S,'🏆 จบเกม');}else this.startRound(S);return OK;}
+  if(S.phase!=='play')return E('ยังไม่อยู่ในช่วงเล่น');
+  if(S.turn!==seat)return E('ยังไม่ถึงตาของคุณ');
+  const n=S.n;
+  if(a.type==='show'){if(!okRange(P.hand,a.s,a.len))return E('ตำแหน่งการ์ดไม่ถูกต้อง — ต้องเป็นการ์ดที่อยู่ติดกันในมือ');
+   const sel=P.hand.slice(a.s,a.s+a.len),an=comboOf(sel);
+   if(!an)return E('การ์ดที่เลือกต้องเป็นเลขเหมือนกันทั้งหมด หรือเลขเรียงติดกัน');
+   const actAn=S.active.cards.length?comboOf(S.active.cards):null;
+   if(!beats(an,actAn))return E('ฉากนี้ยังไม่แข็งแกร่งพอ — '+whyNot(an,actAn));
+   P.hand.splice(a.s,a.len);return this.present(S,seat,sel,null);}
+  if(a.type==='recruit'||a.type==='rs'){const isRS=a.type==='rs';
+   if(!S.active.cards.length)return E('ยังไม่มีฉากบนเวทีให้ชวนตัวละคร — คุณต้องเล่าฉาก');
+   if(isRS){if(n===2)return E('โหมด 2 ผู้เล่นไม่มีการ “ชวนแล้วเล่า”');if(P.ssUsed)return E('คุณใช้ตรา “ชวนแล้วเล่า” ไปแล้วในรอบนี้');}
+   if(n===2&&P.chips<=0)return E('คุณไม่มีเหรียญชวนเหลือแล้ว');
+   if(a.end!=='L'&&a.end!=='R')return E('ชวนได้เฉพาะการ์ดปลายซ้ายหรือปลายขวาของฉากเท่านั้น');
+   if(!Number.isInteger(a.pos)||a.pos<0||a.pos>P.hand.length)return E('ตำแหน่งแทรกการ์ดไม่ถูกต้อง');
+   const rest=S.active.cards.slice();const raw=a.end==='L'?rest.shift():rest.pop();
+   const card=a.flip?{id:raw.id,t:raw.o,o:raw.t}:{id:raw.id,t:raw.t,o:raw.o};
+   const nh=P.hand.slice();nh.splice(a.pos,0,card);let sel=null;
+   if(isRS){if(!okRange(nh,a.s,a.len))return E('ตำแหน่งการ์ดที่จะเล่าไม่ถูกต้อง');sel=nh.slice(a.s,a.s+a.len);const an=comboOf(sel);
+    if(!an)return E('การ์ดที่เลือกต้องเป็นเลขเหมือนกัน หรือเลขเรียงติดกัน');const rAn=rest.length?comboOf(rest):null;
+    if(!beats(an,rAn))return E('หลังชวนแล้ว ฉากที่เลือกยังไม่ชนะฉากบนเวที — '+whyNot(an,rAn));}
+   const owner=S.active.owner;P.hand=nh;S.active.cards=rest;
+   LOG(S,`🔍 ${P.name} ชวน “${META[card.id][0]}” จากปลาย${a.end==='L'?'ซ้าย':'ขวา'}`);
+   if(n===2){P.chips--;S.center++;LOG(S,`🪙 ${P.name} ใช้เหรียญชวนของตนเอง (เหลือ ${P.chips})`);}
+   else if(owner>=0){S.players[owner].chips++;LOG(S,`🪙 ${S.players[owner].name} ได้เหรียญชวน +1`);}
+   if(!rest.length)S.active.owner=-1;
+   if(isRS){P.ssUsed=true;P.hand.splice(a.s,a.len);return this.present(S,seat,sel,{owner:n===2?-1:owner,pos:a.pos});}
+   S.ev={type:'recruit',seat,owner:n===2?-1:owner,end:a.end,pos:a.pos};
+   if(n===2){S.cont=seat;return this.check2p(S);}
+   if(rest.length)S.recruits++;else S.recruits=0;
+   S.turn=(seat+1)%n;
+   if(rest.length&&S.recruits>=n-1)return this.endRound(S,'unbeaten',S.active.owner);
+   return OK;}
+  return E('การกระทำนี้ไม่มีในกติกา');},
+ present(S,seat,sel,extra){const P=S.players[seat];const cap=S.active.cards.length;P.captured+=cap;
+  S.active={cards:sel,owner:seat};S.recruits=0;S.cont=-1;
+  LOG(S,`📜 ${P.name} ${extra?'ชวนแล้วเล่า':'เล่าฉาก'}: ${descCombo(comboOf(sel),sel)}${cap?` — ยึดฉากเดิม ${cap} ใบ`:''}`);
+  S.ev={type:'show',seat,captured:cap,rs:!!extra,owner:extra?extra.owner:-1,pos:extra?extra.pos:-1};
+  if(!P.hand.length)return this.endRound(S,'empty',seat);
+  S.turn=S.n===2?1-seat:(seat+1)%S.n;
+  if(S.n===2)return this.check2p(S);
+  return OK;},
+ check2p(S){const p=S.players[S.turn];if(S.active.cards.length&&p.chips<=0&&!legalShows(p.hand,comboOf(S.active.cards)).length)return this.endRound(S,'stuck',S.turn);return OK;},
+ endRound(S,reason,seat){const exempt=reason==='empty'?seat:S.active.owner;
+  const rows=S.players.map((p,i)=>{const ex=i===exempt;const pen=ex?0:p.hand.length;const pts=p.captured+p.chips-pen;p.total+=pts;p.hist.push(pts);
+   return {captured:p.captured,chips:p.chips,hand:p.hand.length,pen,ex,pts,total:p.total};});
+  S.result={reason,seat,exempt,rows,round:S.round,last:S.round>=S.totalRounds};S.phase='roundEnd';S.ev={type:'roundEnd',reason,seat};
+  LOG(S,`🏁 จบรอบที่ ${S.round}`);return OK;}
+};
+function guardedApply(S,seat,a){if(a.type!=='orient'&&a.type!=='next'&&a.mv!==S.moves)return E('สถานะเกมเปลี่ยนไปแล้ว กรุณาลองอีกครั้ง');const r=Engine.act(S,seat,a);if(r.ok)S.moves++;return r;}
+function viewFor(S,seat){const v=JSON.parse(JSON.stringify(S));v.players.forEach((p,i)=>{p.handCount=p.hand.length;if(i!==seat)p.hand=null;});v.setAside=Array.isArray(S.setAside)?S.setAside.length:0;v.me=seat;return v;}
+
+/* ================= Bots (own hand + public info only) ================= */
+function evalHand(h){let i=0,sc=0,pc=0;const n=h.length;
+ while(i<n){let L=1,kind=0;while(i+L<n){const a=h[i+L-1].t,b=h[i+L].t;const k=b===a?1:b===a+1?2:b===a-1?3:-1;if(k<0)break;if(L===1)kind=k;else if(k!==kind)break;L++;}
+  sc+=L===1?h[i].t*.08:L*L*(kind===1?1.25:1)+(kind===1?h[i].t:Math.min(h[i].t,h[i+L-1].t))*.08;pc++;i+=L;}
+ return sc-pc*1.5;}
+function botOrient(p){const d=p.takeover?'normal':p.diff;if(d==='easy')return rnd()<.5;return evalHand(flipHand(p.hand))>evalHand(p.hand);}
+function botFallback(S,seat){const p=S.players[seat],act=S.active.cards;const sh=legalShows(p.hand,act.length?comboOf(act):null);if(sh.length)return {type:'show',s:sh[0].s,len:sh[0].len};return {type:'recruit',end:'L',flip:false,pos:0};}
+function botDecide(S,seat){const p=S.players[seat],diff=p.takeover?'normal':p.diff,n=S.n,h=p.hand,act=S.active.cards,actAn=act.length?comboOf(act):null;
+ const shows=legalShows(h,actAn),base=evalHand(h);
+ const canRec=act.length>0&&(n!==2||p.chips>0),canRS=n>2&&!p.ssUsed&&act.length>0;
+ const ends=act.length===1?['L']:['L','R'];
+ const take=end=>{const r=act.slice();const c=end==='L'?r.shift():r.pop();return {c,r};};
+ if(diff==='easy'){
+  if(shows.length&&(!canRec||rnd()<.7)){const mx=Math.max(...shows.map(x=>x.len));const c=pick(shows.filter(x=>x.len===mx));return {type:'show',s:c.s,len:c.len};}
+  if(canRec)return {type:'recruit',end:pick(ends),flip:rnd()<.5,pos:Math.floor(rnd()*(h.length+1))};
+  return botFallback(S,seat);}
+ const hard=diff==='hard';
+ const opMin=Math.min(...S.players.filter((_,i)=>i!==seat).map(o=>o.hand.length));
+ let best=null,bv=-1e9;const consider=(v,a)=>{if(v>bv){bv=v;best=a;}};
+ const showVal=(hand,c,capN)=>{const rest=hand.slice(0,c.s).concat(hand.slice(c.s+c.len));let v=capN+(evalHand(rest)-base)*.6+c.len*.9;if(!rest.length)v+=100;
+  if(hard){v+=c.an.n*.6+c.an.type*.4+c.an.low*.08;if(opMin<=3)v+=c.len*1.2;if(rest.length<=2)v+=3;}return v;};
+ shows.forEach(c=>consider(showVal(h,c,act.length),{type:'show',s:c.s,len:c.len}));
+ if(canRec){ends.forEach(end=>{const {c,r}=take(end);[false,true].forEach(fl=>{const card=fl?{id:c.id,t:c.o,o:c.t}:{id:c.id,t:c.t,o:c.o};
+  for(let pos=0;pos<=h.length;pos++){const nh=h.slice();nh.splice(pos,0,card);let v=(evalHand(nh)-base)*.6-1.6;if(hard&&n===2)v-=(3-p.chips)*.3;
+   consider(v,{type:'recruit',end,flip:fl,pos});
+   if(canRS){const rAn=r.length?comboOf(r):null;legalShows(nh,rAn).forEach(cs=>consider(showVal(nh,cs,r.length)-1-(hard?1.2:2.2),{type:'rs',end,flip:fl,pos,s:cs.s,len:cs.len}));}}});});}
+ return best||botFallback(S,seat);}
+
+/* ================= Audio ================= */
+const midi=m=>440*Math.pow(2,(m-69)/12);
+const Snd={ctx:null,master:null,mg:null,timer:null,musicOn:LS.get('gt_music')!=='0',
+ init(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return;}
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=.5;this.master.connect(this.ctx.destination);if(this.musicOn)this.startMusic();}catch(e){this.ctx=null;}},
+ tone(f,d=.2,type='sine',v=.12,t0=0,dest){if(!this.ctx)return;try{const t=this.ctx.currentTime+Math.max(0,t0),o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||this.master);o.start(t);o.stop(t+d+.05);}catch(e){}},
+ sfx(k){const T=(...a)=>this.tone(...a);switch(k){
+  case 'tap':T(880,.08,'triangle',.06);break;
+  case 'show':[523,659,784,1047].forEach((f,i)=>T(f,.25,'triangle',.08,i*.05));break;
+  case 'beat':T(196,.35,'sawtooth',.04);[392,523,659,880].forEach((f,i)=>T(f,.3,'triangle',.07,.05+i*.06));break;
+  case 'recruit':[1319,1568,2093].forEach((f,i)=>T(f,.3,'sine',.07,i*.07));break;
+  case 'chip':T(1760,.12,'square',.035);T(2349,.2,'square',.03,.06);break;
+  case 'round':[392,494,587,784].forEach((f,i)=>T(f,.5,'triangle',.08,i*.12));break;
+  case 'win':[523,659,784,1047,784,1047,1319].forEach((f,i)=>T(f,.4,'triangle',.09,i*.13));break;
+  case 'lose':[440,415,392,330].forEach((f,i)=>T(f,.5,'sine',.08,i*.2));break;
+  case 'err':T(160,.2,'square',.05);break;}},
+ startMusic(){if(!this.ctx||this.timer)return;try{this.mg=this.ctx.createGain();this.mg.gain.value=.35;this.mg.connect(this.master);}catch(e){return;}
+  const prog=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],pat=[0,1,2,1,0,2,1,2],spb=.34;let step=0,next=this.ctx.currentTime+.1;
+  this.timer=setInterval(()=>{if(!this.ctx)return;const now=this.ctx.currentTime;if(next<now-1)next=now+.1;
+   while(next<now+.6){const ch=prog[Math.floor(step/8)%4];const dt=next-now;this.tone(midi(ch[pat[step%8]]+12),.5,'triangle',.05,dt,this.mg);
+    if(step%8===0)this.tone(midi(ch[0]-12),2.6,'sine',.06,dt,this.mg);if(step%16===6)this.tone(midi(ch[2]+24),.8,'sine',.02,dt,this.mg);next+=spb;step++;}},150);},
+ stopMusic(){clearInterval(this.timer);this.timer=null;if(this.mg){try{this.mg.disconnect();}catch(e){}this.mg=null;}},
+ toggle(){this.musicOn=!this.musicOn;LS.set('gt_music',this.musicOn?'1':'0');this.init();if(this.musicOn)this.startMusic();else this.stopMusic();}
+};
+
+/* ================= App state ================= */
+const AV=['🐺','🍎','👑','🐸','🕯️'];
+const DIFF={easy:'ง่าย',normal:'ปกติ',hard:'ยาก'};
+const BOTNAMES=['หมาป่าเจ้าเล่ห์','แม่มดขนมหวาน','ราชาเจ้ากบ','ภูตตะเกียง','คนแคระขี้บ่น','นกฮูกผู้รอบรู้'];
+const HKEY='gt_host_v1',GKEY='gt_guest_v1';
+function freshUI(mv){return {mv,sel:null,mode:'idle',rs:false,end:null,flip:false,pos:null};}
+const App={screen:'menu',mode:null,mySeat:0,S:null,view:null,ui:freshUI(-1),oflip:false,oround:-1,lastEv:null,
+ setup:{n:3,d:'normal'},name:LS.get('gt_name')||'',code:'',joinCode:'',lobby:null,lobbyView:null,
+ connByName:{},peer:null,conn:null,connected:false,pending:false,tests:null,botT:null,leaving:false};
+
+/* ================= Networking (PeerJS / WebRTC) ================= */
+const NET={pid:c=>'grimm-enchanted-tales-v1-'+c,
+ cfg:{debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},
+  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
+  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}}};
+function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=A[Math.floor(rnd()*A.length)];return s;}
+const shareLink=c=>location.href.split('?')[0].split('#')[0]+'?room='+c;
+function hostSave(){try{const d=JSON.parse(LS.get(HKEY)||'null');if(d&&d.S&&Date.now()-d.t<6*3600e3&&d.S.phase!=='gameEnd')return d;}catch(e){}return null;}
+function saveHost(){if(App.mode!=='host'||!App.S)return;if(App.S.phase==='gameEnd')LS.del(HKEY);else LS.set(HKEY,JSON.stringify({code:App.code,name:App.name,S:App.S,t:Date.now()}));}
+function needPeer(){if(!window.Peer){toast('โหลดระบบออนไลน์ไม่สำเร็จ — ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า','bad');return false;}return true;}
+function hostCreate(resume){if(!needPeer())return;const nm=(App.name||'').trim().slice(0,16);if(!resume&&!nm)return toast('กรุณาใส่ชื่อของคุณ','bad');
+ App.mode='host';App.mySeat=0;App.connByName={};App.lastEv=null;App.leaving=false;App.oround=-1;App.ui=freshUI(-1);
+ if(resume){App.code=resume.code;App.name=resume.name||App.name;App.S=resume.S;App.S.players.forEach(p=>{if(p.remote)p.online=false;});App.lobby=null;}
+ else{App.name=nm;App.code=genCode();App.S=null;App.lobby={seats:[{name:nm,kind:'host'}]};}
+ App.screen='connecting';render();openHostPeer(App.code,!!resume,0);}
+function openHostPeer(code,resume,tries){let peer;try{peer=new Peer(NET.pid(code),NET.cfg);}catch(e){toast('เบราว์เซอร์นี้ไม่รองรับการเชื่อมต่อ P2P','bad');return leave(true);}
+ App.peer=peer;
+ peer.on('open',()=>{if(App.peer!==peer)return;if(App.S){App.screen='game';broadcast();scheduleBots();toast('เปิดห้องเดิมสำเร็จ — ผู้เล่นสามารถกลับเข้ามาด้วยชื่อเดิม');}else{App.screen='lobby';render();}});
+ peer.on('connection',conn=>{conn.on('data',m=>hostMsg(conn,m));conn.on('close',()=>hostLost(conn));conn.on('error',()=>hostLost(conn));});
+ peer.on('disconnected',()=>{if(App.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect();}catch(e){}},1500);});
+ peer.on('error',e=>{if(App.peer!==peer)return;
+  if(e.type==='unavailable-id'){try{peer.destroy();}catch(_){}
+   if(resume){if(tries<12){toast('กำลังเปิดห้องเดิมอีกครั้ง…');setTimeout(()=>{if(App.mode==='host')openHostPeer(code,true,tries+1);},3000);}else{toast('ไม่สามารถเปิดห้องเดิมได้','bad');}}
+   else{App.code=genCode();openHostPeer(App.code,false,tries+1);}}
+  else if(e.type==='browser-incompatible')toast('เบราว์เซอร์นี้ไม่รองรับ WebRTC','bad');
+  else if(['network','server-error','socket-error','socket-closed'].includes(e.type))toast('เครือข่ายมีปัญหา กำลังพยายามเชื่อมต่อใหม่…','bad');});}
+function sendLobby(){if(!App.lobby)return;const l={code:App.code,seats:App.lobby.seats};Object.values(App.connByName).forEach(c=>{try{if(c.open)c.send({t:'lobby',l});}catch(e){}});}
+function hostMsg(conn,m){if(!m||typeof m!=='object')return;
+ if(m.t==='hello'){const name=String(m.name||'').trim().slice(0,16);if(!name)return conn.send({t:'err',msg:'กรุณาใส่ชื่อ',fatal:true});
+  if(!App.S){if(!App.lobby)return;const seats=App.lobby.seats;const ex=seats.find(s=>s.name===name);
+   if(ex){if(ex.kind==='human'&&!(App.connByName[name]&&App.connByName[name].open)){App.connByName[name]=conn;conn.pname=name;conn.send({t:'welcome'});sendLobby();render();return;}
+    return conn.send({t:'err',msg:'ชื่อนี้มีคนใช้แล้วในห้อง กรุณาเปลี่ยนชื่อ',fatal:true});}
+   if(seats.length>=5)return conn.send({t:'err',msg:'ห้องเต็มแล้ว (สูงสุด 5 คน)',fatal:true});
+   seats.push({name,kind:'human',diff:'normal'});App.connByName[name]=conn;conn.pname=name;conn.send({t:'welcome'});toast(`${name} เข้าร่วมห้อง`);sendLobby();render();return;}
+  const i=App.S.players.findIndex(p=>p.remote&&p.name===name);
+  if(i<0)return conn.send({t:'err',msg:'เกมเริ่มไปแล้ว และไม่พบชื่อนี้ในห้อง (ใช้ชื่อเดิมเพื่อกลับเข้าเกม)',fatal:true});
+  const old=App.connByName[name];if(old&&old!==conn){old.pname=null;try{old.close();}catch(e){}}
+  App.connByName[name]=conn;conn.pname=name;const p=App.S.players[i];p.online=true;p.takeover=false;conn.send({t:'welcome'});toast(`${name} กลับเข้าเกมแล้ว`);broadcast();scheduleBots();return;}
+ if(m.t==='act'){if(!App.S||!conn.pname||App.connByName[conn.pname]!==conn)return;const seat=App.S.players.findIndex(p=>p.name===conn.pname);if(seat<0)return;
+  if(App.S.players[seat].takeover)return conn.send({t:'err',msg:'ขณะนี้บอทกำลังเล่นแทนคุณ'});
+  const r=hostApply(seat,m.a||{});if(!r.ok){try{conn.send({t:'err',msg:r.err});conn.send({t:'state',v:viewFor(App.S,seat)});}catch(e){}}}}
+function hostLost(conn){const name=conn.pname;if(!name||App.connByName[name]!==conn)return;delete App.connByName[name];
+ if(!App.S){if(App.lobby){App.lobby.seats=App.lobby.seats.filter(s=>!(s.kind==='human'&&s.name===name));sendLobby();toast(`${name} ออกจากห้อง`);render();}}
+ else{const p=App.S.players.find(x=>x.name===name&&x.remote);if(p){p.online=false;toast(`⚡ ${name} หลุดการเชื่อมต่อ — เกมจะรอ หรือให้บอทเล่นแทนได้`,'bad');broadcast();}}}
+function hostStart(){const seats=App.lobby.seats;if(seats.length<2||seats.length>5)return toast('ต้องมีผู้เล่น 2–5 คน','bad');
+ App.S=Engine.newMatch(seats.map(s=>({name:s.name,bot:s.kind==='bot',diff:s.diff,remote:s.kind==='human'})));Engine.startRound(App.S);App.screen='game';App.lastEv=null;broadcast();scheduleBots();}
+function guestJoin(){if(!needPeer())return;const name=(App.name||'').trim().slice(0,16),code=(App.joinCode||'').trim().toUpperCase();
+ if(!name)return toast('กรุณาใส่ชื่อของคุณ','bad');if(!/^[A-Z0-9]{5}$/.test(code))return toast('รหัสห้องต้องมี 5 ตัวอักษร','bad');
+ App.mode='guest';App.code=code;App.view=null;App.lobbyView=null;App.connected=false;App.leaving=false;App.lastEv=null;App.oround=-1;App.ui=freshUI(-1);
+ LS.set(GKEY,JSON.stringify({name,code}));
+ App.screen='connecting';render();let peer;try{peer=new Peer(NET.cfg);}catch(e){toast('เบราว์เซอร์นี้ไม่รองรับการเชื่อมต่อ P2P','bad');return leave(true);}App.peer=peer;
+ peer.on('open',()=>{if(App.peer===peer)guestConnect();});
+ peer.on('disconnected',()=>{if(App.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect();}catch(e){}},1500);});
+ peer.on('error',e=>{if(App.peer!==peer)return;if(e.type==='peer-unavailable'){if(App.view||App.lobbyView)guestRetry();else{toast('ไม่พบห้อง '+code+' — ตรวจสอบรหัส หรือโฮสต์อาจปิดห้องไปแล้ว','bad');leave(true);}}
+  else if(['network','server-error','socket-error','socket-closed','disconnected'].includes(e.type)){guestRetry();}});}
+function guestConnect(){if(!App.peer)return;const c=App.peer.connect(NET.pid(App.code),{reliable:true});App.conn=c;
+ c.on('open',()=>{if(App.conn!==c)return;App.connected=true;c.send({t:'hello',name:App.name.trim().slice(0,16)});if(App.screen==='game')render();});
+ c.on('data',m=>{if(App.conn===c)guestMsg(m);});
+ c.on('close',()=>{if(App.conn===c){App.connected=false;guestRetry();}});
+ c.on('error',()=>{if(App.conn===c){App.connected=false;guestRetry();}});}
+function guestRetry(){if(App.mode!=='guest'||App.leaving)return;clearTimeout(App.rt);if(App.screen==='game')render();
+ App.rt=setTimeout(()=>{if(App.mode!=='guest'||App.leaving)return;const p=App.peer;if(!p||p.destroyed)return;
+  if(p.disconnected){try{p.reconnect();}catch(e){}}if(p.open&&!App.connected)guestConnect();if(!App.connected)guestRetry();},3000);}
+function guestMsg(m){if(!m||typeof m!=='object')return;
+ if(m.t==='welcome'){App.connected=true;return;}
+ if(m.t==='lobby'){App.lobbyView=m.l;if(App.screen!=='game'||!App.view){App.screen='lobby';}render();return;}
+ if(m.t==='state'){App.pending=false;App.view=m.v;App.mySeat=m.v.me;App.screen='game';onView();return;}
+ if(m.t==='err'){App.pending=false;toast(m.msg,'bad');Snd.sfx('err');if(m.fatal)leave(true);return;}
+ if(m.t==='bye'){toast('โฮสต์ปิดห้องแล้ว','bad');leave(true);}}
+function broadcast(){const S=App.S;if(!S)return;S.players.forEach((p,i)=>{if(p.remote){const c=App.connByName[p.name];if(c&&c.open){try{c.send({t:'state',v:viewFor(S,i)});}catch(e){}}}});
+ App.view=viewFor(S,App.mySeat);if(App.mode==='host')saveHost();onView();}
+function hostApply(seat,a){const S=App.S;if(!S)return E('ไม่มีเกม');const r=guardedApply(S,seat,a);if(r.ok){broadcast();scheduleBots();}return r;}
+function scheduleBots(){const S=App.S;if(!S||App.mode==='guest')return;clearTimeout(App.botT);const mv=S.moves;const isBot=p=>p.bot||p.takeover;
+ if(S.phase==='orient'){const pend=S.players.map((_,i)=>i).filter(i=>isBot(S.players[i])&&!S.players[i].oriented);
+  if(pend.length)App.botT=setTimeout(()=>{if(App.S!==S)return;pend.forEach(i=>{if(S.phase==='orient'&&!S.players[i].oriented)hostApply(i,{type:'orient',flip:botOrient(S.players[i])});});},800);}
+ else if(S.phase==='play'&&isBot(S.players[S.turn])){const seat=S.turn;
+  App.botT=setTimeout(()=>{if(App.S!==S||S.moves!==mv||S.turn!==seat||S.phase!=='play')return;let a=botDecide(S,seat);a.mv=S.moves;const r=hostApply(seat,a);
+   if(!r.ok){console.warn('bot fallback',r.err);a=botFallback(S,seat);a.mv=S.moves;hostApply(seat,a);}},750+rnd()*750);}}
+function leave(silent){clearTimeout(App.botT);clearTimeout(App.rt);App.leaving=true;
+ if(App.mode==='host'){Object.values(App.connByName).forEach(c=>{try{c.send({t:'bye'});}catch(e){}});if(!silent)LS.del(HKEY);}
+ const p=App.peer;App.peer=null;App.conn=null;setTimeout(()=>{try{p&&p.destroy();}catch(e){}},300);
+ Object.assign(App,{mode:null,S:null,view:null,lobby:null,lobbyView:null,connByName:{},connected:false,pending:false,ui:freshUI(-1),screen:'menu'});closeModal();render();}
+
+/* ================= View / effects ================= */
+function toast(msg,type){const t=document.createElement('div');t.className='tst '+(type||'');t.textContent=msg;$('#toast').appendChild(t);setTimeout(()=>t.remove(),3200);}
+function bad(m){toast(m,'bad');Snd.sfx('err');}
+function flash(html){const d=document.createElement('div');d.className='flash';d.innerHTML=html;document.body.appendChild(d);setTimeout(()=>d.remove(),1900);}
+function coin(seat,txt){const el=document.querySelector(`.pl[data-seat="${seat}"]`);if(!el)return;const r=el.getBoundingClientRect();const c=document.createElement('div');c.className='coin';c.textContent=txt||'🪙+1';c.style.left=(r.left+r.width/2-24)+'px';c.style.top=(r.top+4)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),1400);}
+function confetti(){for(let i=0;i<46;i++){const s=document.createElement('div');s.className='conf';s.textContent=pick(['✦','❦','★','✧','🍎','👑']);s.style.left=(rnd()*100)+'vw';s.style.color=pick(['#f0d389','#e05a7a','#b48cff','#7fe0a0','#fff']);s.style.fontSize=(12+rnd()*16)+'px';s.style.animationDuration=(2.5+rnd()*2.5)+'s';s.style.animationDelay=(rnd()*1.2)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6500);}}
+function onView(){const V=App.view;if(!V)return;if(V.moves!==App.ui.mv)App.ui=freshUI(V.moves);if(V.round!==App.oround){App.oround=V.round;App.oflip=false;}
+ if(App.screen==='game')render();if(V.ev&&V.moves!==App.lastEv){App.lastEv=V.moves;fx(V.ev,V);}}
+function fx(ev,V){const nm=s=>V.players[s]?esc(V.players[s].name):'';
+ switch(ev.type){
+  case 'show':Snd.sfx(ev.captured?'beat':'show');document.querySelectorAll('.stageCards .card').forEach((c,i)=>{c.style.animationDelay=(i*70)+'ms';c.classList.add('enter');});
+   flash(ev.captured?`📕 ${nm(ev.seat)} แซงฉาก! ยึดได้ ${ev.captured} ใบ`:`📜 ${nm(ev.seat)} เล่าฉากใหม่`);
+   if(ev.rs&&ev.owner>=0){setTimeout(()=>Snd.sfx('chip'),250);coin(ev.owner);}break;
+  case 'recruit':Snd.sfx('recruit');if(ev.owner>=0){setTimeout(()=>Snd.sfx('chip'),220);coin(ev.owner);}else if(V.n===2){coin(ev.seat,'🪙−1');}
+   if(ev.seat===V.me){const el=document.querySelectorAll('.hand .card')[ev.pos];if(el)el.classList.add('newcard');}break;
+  case 'begin':Snd.sfx('show');flash(`🌙 รอบที่ ${V.round} เริ่มแล้ว<br>${nm(ev.seat)} เล่าก่อน`);break;
+  case 'round':case 'roundEnd':Snd.sfx('round');break;
+  case 'gameEnd':{const win=winnersOf(V.players).includes(V.me);Snd.sfx(win?'win':'lose');if(win)confetti();break;}}}
+function fitSizes(){const land=innerWidth>innerHeight;const hw=$('.handWrap');
+ if(hw){const n=hw.querySelectorAll('.card').length,sl=hw.querySelectorAll('.slot').length;const W=hw.clientWidth-14,gap=5;
+  let w=Math.floor((W-sl*25-Math.max(n-1,0)*gap)/Math.max(n,1));const maxH=innerHeight*(land?.3:.23);w=Math.min(w,96,Math.floor(maxH/1.5));w=Math.max(w,46);
+  hw.style.setProperty('--w',w+'px');hw.classList.toggle('big',w>=72);}
+ const st=$('.stageCards');if(st){const n=st.querySelectorAll('.card').length||1;const stage=$('.stage');const W=st.clientWidth-10;const H=stage.clientHeight-(st.querySelector('.endTag')?70:52);
+  let w=Math.floor((W-(n-1)*6)/n);w=Math.min(w,92,Math.floor(H/1.5));w=Math.max(w,34);st.style.setProperty('--w',w+'px');st.classList.toggle('big',w>=72);}}
+function openModal(inner){$('#modal').innerHTML=`<div class="ov"><div class="panel">${inner}<div class="center" style="margin-top:12px"><button class="btn ghost" data-a="closeModal">ปิด</button></div></div></div>`;}
+function closeModal(){$('#modal').innerHTML='';}
+
+/* ================= Screens ================= */
+function render(){const a=$('#app');let h='';
+ try{switch(App.screen){case 'solo':h=vSolo();break;case 'online':h=vOnline();break;case 'connecting':h=vConnecting();break;case 'lobby':h=vLobby();break;
+  case 'game':h=vGame();break;case 'world':h=vWorld();break;case 'tests':h=vTests();break;default:h=vMenu();}}
+ catch(e){console.error(e);h=`<div class="scroll"><div class="panel"><h2>เกิดข้อผิดพลาด</h2><p>${esc(e.message)}</p><button class="btn" data-a="menu">กลับเมนูหลัก</button></div></div>`;}
+ a.innerHTML=h;if(App.screen==='game')fitSizes();}
+function vMenu(){const hs=hostSave();const sample=[3,16,7,1,18];
+ return `<div class="scroll"><div class="titleBox"><div class="orn">❦ ✦ ❦</div><h1>นิทานกริมม์</h1><div class="sub">มหัศจรรย์พันเรื่อง</div><div class="en">GRIMM’S ENCHANTED TALES</div></div>
+ <div class="fan">${sample.map((id,i)=>`<div class="fanc" style="--r:${(i-2)*11}deg;--y:${Math.abs(i-2)*9}px">${cardHTML(mk(id,false),'big')}</div>`).join('')}</div>
+ <div class="menuBtns">
+ <button class="btn" data-a="goSolo">🤖 เล่นกับบอท (Solo)</button>
+ <button class="btn blue" data-a="goOnline">🌐 ออนไลน์ P2P กับเพื่อน</button>
+ ${hs?`<button class="btn purple" data-a="resume">↩️ กลับสู่ห้อง ${esc(hs.code)} (โฮสต์)</button>`:''}
+ <button class="btn green" data-a="goWorld">📖 โลกแห่งนิทาน & การ์ดทั้ง 45 ใบ</button>
+ <button class="btn ghost" data-a="rules">📜 กติกาการเล่น</button>
+ <button class="btn ghost" data-a="music">${Snd.musicOn?'🎵 เพลงประกอบ: เปิด':'🔇 เพลงประกอบ: ปิด'}</button>
+ <button class="btn ghost sm" data-a="goTests">🧪 ทดสอบระบบเกม</button></div>
+ <div class="foot">2–5 ผู้เล่น · อายุ 9 ปีขึ้นไป · ประมาณ 20 นาที</div></div>`;}
+function nameField(){return `<label class="lbl">ชื่อนักเล่านิทานของคุณ</label><input id="inName" class="inp" maxlength="16" placeholder="เช่น นักเล่าแห่งป่าดำ" value="${esc(App.name)}">`;}
+function vSolo(){const s=App.setup;return `<div class="scroll"><div class="panel"><h2>🤖 เล่นกับบอท</h2>${nameField()}
+ <label class="lbl">จำนวนผู้เล่นทั้งหมด (รวมคุณ)</label><div class="row">${[2,3,4,5].map(n=>`<button class="btn sm ${s.n===n?'on':'ghost'}" data-a="setN" data-i="${n}">${n} คน</button>`).join('')}</div>
+ <p class="note">${setupNote(s.n)}</p>
+ <label class="lbl">ระดับความเก่งของบอท</label><div class="row">${['easy','normal','hard'].map(d=>`<button class="btn sm ${s.d===d?'on':'ghost'}" data-a="setD" data-i="${d}">${DIFF[d]}</button>`).join('')}</div>
+ <p class="note">ง่าย: ตัดสินใจพื้นฐาน · ปกติ: วางแผนชุดการ์ดและชวนตัวละครที่มีประโยชน์ · ยาก: ประเมินลำดับมือ ทิศทางการ์ด ความแข็งแกร่งของฉาก จำนวนการ์ดคู่แข่ง และโอกาสจบรอบ</p>
+ <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn ghost" data-a="menu">← กลับ</button><button class="btn green" data-a="startSolo">✨ เริ่มเล่า!</button></div></div></div>`;}
+function setupNote(n){return {2:'2 คน: นำการ์ด 9/10 ออก · คนละ 11 ใบ · เล่น 2 รอบ (รอบสองใช้การ์ด 22 ใบที่แยกไว้) · คนละ 3 เหรียญชวน',3:'3 คน: นำการ์ดที่มีเลข 10 ออกทั้ง 9 ใบ · คนละ 12 ใบ · เล่น 3 รอบ',4:'4 คน: นำการ์ด 9/10 ออก · คนละ 11 ใบ · เล่น 4 รอบ',5:'5 คน: ใช้การ์ดครบ 45 ใบ · คนละ 9 ใบ · เล่น 5 รอบ'}[n]||'';}
+function vOnline(){let g=null;try{g=JSON.parse(LS.get(GKEY)||'null');}catch(e){}if(!App.joinCode&&g)App.joinCode=g.code;
+ return `<div class="scroll"><div class="panel"><h2>🌐 ออนไลน์ P2P</h2>${nameField()}
+ <h3>สร้างห้องใหม่ (โฮสต์)</h3><p class="note">โฮสต์เป็นผู้ควบคุมและตรวจสอบกติกาทั้งหมด เพิ่มบอทเติมที่นั่งได้ รองรับ 2–5 คน</p>
+ <button class="btn green" data-a="create">🏰 สร้างห้อง</button>
+ <h3>เข้าร่วมห้อง</h3><input id="inCode" class="inp" maxlength="5" placeholder="รหัสห้อง 5 ตัว" value="${esc(App.joinCode)}" style="text-transform:uppercase;letter-spacing:4px;font-weight:700">
+ <div class="row" style="margin-top:8px"><button class="btn blue" data-a="join">🚪 เข้าร่วม</button></div>
+ <p class="note">หากหลุดการเชื่อมต่อ ให้เข้าห้องเดิมด้วย<b>ชื่อเดิม</b>และ<b>รหัสเดิม</b> เกมจะกลับมาต่อได้ทันที · การเชื่อมต่อเป็นแบบเพียร์ทูเพียร์ผ่าน WebRTC (มี STUN/TURN)</p>
+ <button class="btn ghost" data-a="menu">← กลับ</button></div></div>`;}
+function vConnecting(){return `<div class="scroll"><div class="panel center"><h2>🔮 กำลังเปิดประตูมิติ…</h2><p>${App.mode==='host'?'กำลังสร้างห้อง':'กำลังเชื่อมต่อห้อง'} <b>${esc(App.code)}</b></p><p class="note">อาจใช้เวลาสักครู่ขึ้นอยู่กับเครือข่าย</p><button class="btn ghost" data-a="leaveNow">ยกเลิก</button></div></div>`;}
+function vLobby(){const host=App.mode==='host';const L=host?(App.lobby?{code:App.code,seats:App.lobby.seats}:null):App.lobbyView;if(!L)return vConnecting();
+ const link=shareLink(L.code);
+ return `<div class="scroll"><div class="panel"><h2>🏰 ห้องรอเล่า</h2><p class="center note">รหัสห้อง</p><div class="bigcode">${esc(L.code)}</div>
+ <div class="row" style="justify-content:center;margin:8px 0"><button class="btn sm blue" data-a="copyLink">🔗 คัดลอกลิงก์เชิญ</button></div>
+ <p class="note center" style="word-break:break-all;user-select:text;-webkit-user-select:text">${esc(link)}</p>
+ <h3>นักเล่านิทาน (${L.seats.length}/5)</h3>
+ ${L.seats.map((s,i)=>`<div class="seat"><span>${AV[i]||'✦'} <b>${esc(s.name)}</b> ${s.kind==='host'?'👑 โฮสต์':s.kind==='bot'?'🤖 บอท':'🧑 ผู้เล่น'}</span><span class="row">${host&&s.kind==='bot'?`<button class="btn sm ghost" data-a="botDiff" data-i="${i}">ระดับ: ${DIFF[s.diff]}</button><button class="btn sm" data-a="rmSeat" data-i="${i}">✕</button>`:''}</span></div>`).join('')}
+ ${host?`<div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn sm purple" data-a="addBot" ${L.seats.length>=5?'disabled':''}>🤖 เพิ่มบอท</button><button class="btn green" data-a="start" ${L.seats.length<2?'disabled':''}>✨ เริ่มเกม (${L.seats.length} คน)</button></div><p class="note">${L.seats.length>=2?setupNote(L.seats.length):'ต้องมีผู้เล่นอย่างน้อย 2 คน — ส่งรหัสหรือลิงก์ให้เพื่อน หรือเพิ่มบอท'}</p>`:`<p class="center">⏳ รอโฮสต์เริ่มเกม…</p>`}
+ <button class="btn ghost" data-a="leaveNow">🚪 ออกจากห้อง</button></div></div>`;}
+
+/* ----- game screen helpers ----- */
+const isMyTurn=()=>{const V=App.view;return !!V&&V.phase==='play'&&V.turn===V.me;};
+function pickedCard(){const V=App.view,u=App.ui;const ac=V.active.cards;const raw=u.end==='L'?ac[0]:ac[ac.length-1];return u.flip?{id:raw.id,t:raw.o,o:raw.t}:{id:raw.id,t:raw.t,o:raw.o};}
+function restAfter(){const ac=App.view.active.cards.slice();if(App.ui.end==='L')ac.shift();else ac.pop();return ac;}
+function workHand(){const V=App.view,u=App.ui;const hand=V.players[V.me].hand||[];if(u.mode==='rsSel'){const nh=hand.slice();nh.splice(u.pos,0,pickedCard());return nh;}return hand;}
+function selInfo(){const V=App.view,u=App.ui;if(!u.sel)return null;const h=workHand();const cs=h.slice(u.sel.s,u.sel.e+1);if(!cs.length)return null;const an=comboOf(cs);
+ const ref=u.mode==='rsSel'?restAfter():V.active.cards;const refAn=ref.length?comboOf(ref):null;
+ if(!an)return {ok:false,msg:'❌ ต้องเป็นเลขเหมือนกันทั้งหมด หรือเลขเรียงติดกัน (ขึ้นหรือลง)'};
+ if(!beats(an,refAn))return {ok:false,msg:'❌ '+descCombo(an,cs)+' — '+whyNot(an,refAn)};
+ return {ok:true,msg:'✅ '+descCombo(an,cs)+(refAn?' — ชนะฉากบนเวที!':' — เล่าได้!'),an};}
+function highlightSet(V,h){const s=new Set();if(!isMyTurn())return s;const u=App.ui;if(u.mode!=='idle'&&u.mode!=='rsSel')return s;
+ const ref=u.mode==='rsSel'?restAfter():V.active.cards;const L=legalShows(h,ref.length?comboOf(ref):null);const multi=L.filter(x=>x.len>1);
+ (multi.length?multi:(ref.length?L:[])).forEach(x=>{for(let k=x.s;k<x.s+x.len;k++)s.add(k);});return s;}
+function plHTML(V,p,i){const turn=V.phase==='play'&&V.turn===i,own=V.active.owner===i&&V.active.cards.length>0;
+ const st=p.remote&&!p.online?(p.takeover?' 🤖แทน':' ⚡ออฟไลน์'):'';
+ const tk=App.mode==='host'&&p.remote&&!p.online?`<button class="mini" data-a="takeover" data-i="${i}">${p.takeover?'⏸ ให้รอผู้เล่น':'🤖 ให้บอทเล่นแทน'}</button>`:'';
+ const ori=V.phase==='orient'?(p.oriented?' ✅':' ⏳'):'';
+ return `<div class="pl ${turn?'turn':''} ${i===V.me?'me':''}" data-seat="${i}">${turn?'<span class="tag">ตานี้</span>':own?'<span class="tag own">เจ้าของฉาก</span>':''}
+ <div class="pn">${i+1}. ${AV[i]} ${esc(p.name)}${i===V.me?' (คุณ)':''}${p.bot?` <small>[${DIFF[p.diff]}]</small>`:''}${st}${ori}</div>
+ <div class="ps">🃏${p.handCount} · 📕${p.captured} · 🪙${p.chips}</div>
+ <div class="ps">${V.n>2?(p.ssUsed?'✨ใช้แล้ว · ':'✨พร้อม · '):''}⭐${p.total}</div>${tk}</div>`;}
+function stageHTML(V){const u=App.ui,ac=V.active.cards,me=V.me;
+ if(V.phase==='orient'){const P=V.players[me];return `<div class="setup">📖 <b>รอบที่ ${V.round} จาก ${V.totalRounds}</b><br>${setupNote(V.n)}<br>${esc(V.players[V.start].name)} จะเริ่มเล่าก่อน<br>${P.oriented?'รอนักเล่าคนอื่นเลือกทิศทางมือ…':'ดูมือของคุณด้านล่าง — คุณ<b>หมุนมือทั้งหมด</b>ได้ <b>ครั้งเดียว</b>ก่อนเริ่มรอบ<br>(หมุนแล้วลำดับการ์ดจะกลับด้าน และเลขบน–ล่างของทุกใบจะสลับกัน)'}</div>`;}
+ let s='';
+ if(!ac.length)s=`<div class="emptyStage">✦ เวทีว่างเปล่า ✦<br><small style="font-size:15px">${V.phase==='play'?esc(V.players[V.turn].name)+' เล่าฉากใดก็ได้':''}</small></div>`;
+ else{const an=comboOf(ac)||{n:ac.length,type:0,low:0};s=`<div class="stageLabel">ฉากบนเวที: ${descCombo(an,ac)} — ของ ${esc(V.players[V.active.owner]?V.players[V.active.owner].name:'')}</div><div class="stageCards">${ac.map((c,k)=>{const L=k===0,R=k===ac.length-1;let cls='',ex='';
+  if(u.mode==='end'){if(L||R){cls='pickable';ex=`data-a="pickEnd" data-i="${L?'L':'R'}"`;}else cls='dim';}
+  else if((u.mode==='place'||u.mode==='rsSel')&&((u.end==='L'&&L)||(u.end==='R'&&R)))cls='taken';
+  const tag=ac.length===1?'◆ ปลายเดียว':L?'◀ ซ้าย':R?'ขวา ▶':'&nbsp;';
+  return `<div class="sc">${cardHTML(c,cls,ex)}<div class="endTag">${tag}</div></div>`;}).join('')}</div>`;}
+ if(u.mode==='place'||u.mode==='rsSel')s+=`<div class="tray">${cardHTML(pickedCard(),'')}<div>ตัวละครที่ชวน<br>${u.mode==='place'?'<button class="btn sm purple" data-a="flipNew">🔄 หมุน</button>':''}</div></div>`;
+ if(V.n===2)s+=`<div class="center2p">🪙 กองกลาง: ${V.center}</div>`;
+ return s;}
+function infoHTML(V){const me=V.me,P=V.players[me],u=App.ui;
+ if(V.phase==='orient')return P.oriented?'⏳ รอผู้เล่นอื่นเลือกทิศทางมือ…':(App.oflip?'🔄 ตัวอย่าง: มือแบบหมุนกลับด้าน':'📖 มือแบบเดิม')+' — กด “ยืนยัน” เมื่อพอใจ';
+ if(V.phase!=='play')return '📕 จบรอบ';
+ if(V.turn!==me){const t=V.players[V.turn];return `⏳ ตาของ ${esc(t.name)}${V.n===2&&V.cont===V.turn?' (กำลังชวนต่อเนื่อง)':''}…`;}
+ if(u.mode==='end')return '🔍 แตะการ์ด<b>&nbsp;ปลายซ้าย&nbsp;</b>หรือ<b>&nbsp;ปลายขวา&nbsp;</b>ของฉาก (ชวนจากตรงกลางไม่ได้)';
+ if(u.mode==='place')return u.pos==null?'🔄 หมุนการ์ดที่ชวนได้ แล้วแตะช่อง ✚ เพื่อแทรกเข้ามือ':(u.rs?'✔ เลือกตำแหน่งแล้ว — กด “ต่อไป” เพื่อเลือกฉากที่จะเล่า':'✔ เลือกตำแหน่งแล้ว — กด “ยืนยันชวน” (แตะช่องอื่นเพื่อเปลี่ยน)');
+ const si=selInfo();if(si)return `<span class="${si.ok?'good':'bad'}">${si.msg}</span>`;
+ if(u.mode==='rsSel')return '✨ เลือกการ์ดที่ติดกันในมือใหม่ เพื่อเล่าฉากที่ชนะการ์ดที่เหลือบนเวที';
+ if(V.n===2&&V.cont===me)return `🪙 คุณชวนไปแล้ว — ต้องเล่าฉาก หรือชวนต่อ (เหลือ ${P.chips} เหรียญ)`;
+ return V.active.cards.length?'✨ ตาของคุณ! เลือกการ์ดที่ติดกันเพื่อเล่าฉากที่แข็งแกร่งกว่า หรือชวนตัวละครจากปลายฉาก':'✨ ตาของคุณ! เวทีว่าง — เล่าฉากใดก็ได้ (การ์ดเดี่ยว / เลขเหมือน / เลขเรียง)';}
+function actionsHTML(V){const me=V.me,P=V.players[me],u=App.ui;
+ if(V.phase==='orient'){if(P.oriented)return '';return `<button class="btn purple" data-a="oflip">🔄 หมุนมือทั้งหมด</button><button class="btn green" data-a="orientOk">✅ ยืนยันทิศทางนี้</button>`;}
+ if(V.phase!=='play'||V.turn!==me)return '';
+ const ac=V.active.cards,canRec=ac.length>0&&(V.n>2||P.chips>0),canRS=V.n>2&&ac.length>0&&!P.ssUsed;
+ if(u.mode==='end')return `<button class="btn ghost" data-a="cancel">✕ ยกเลิก</button>`;
+ if(u.mode==='place')return `<button class="btn purple" data-a="flipNew">🔄 หมุนการ์ดที่ชวน</button>${u.rs?`<button class="btn green" data-a="rsNext" ${u.pos==null?'disabled':''}>ต่อไป: เลือกฉาก ➜</button>`:`<button class="btn green" data-a="confirmRec" ${u.pos==null?'disabled':''}>✅ ยืนยันชวน</button>`}<button class="btn ghost" data-a="cancel">✕ ยกเลิก</button>`;
+ if(u.mode==='rsSel'){const si=selInfo();return `<button class="btn green" data-a="rsConfirm" ${si&&si.ok?'':'disabled'}>✨ ยืนยันชวนแล้วเล่า</button><button class="btn ghost" data-a="rsBack">← เปลี่ยนตำแหน่ง</button><button class="btn ghost" data-a="cancel">✕ ยกเลิก</button>`;}
+ const si=selInfo();
+ return `<button class="btn green" data-a="show" ${si&&si.ok?'':'disabled'}>📜 เล่าฉาก</button><button class="btn blue" data-a="recruit" ${canRec?'':'disabled'}>🔍 ชวนตัวละคร${V.n===2?` (🪙${P.chips})`:''}</button>${V.n>2?`<button class="btn purple" data-a="rs" ${canRS?'':'disabled'}>✨ ชวนแล้วเล่า${P.ssUsed?' (ใช้แล้ว)':''}</button>`:''}${u.sel?'<button class="btn ghost sm" data-a="clearSel">ล้าง</button>':''}`;}
+function handHTML(V){const P=V.players[V.me],u=App.ui;const hand=P.hand||[];let inner='';
+ if(V.phase==='orient'){const d=App.oflip&&!P.oriented?flipHand(hand):hand;inner=d.map(c=>cardHTML(c,'')).join('');}
+ else if(u.mode==='place'&&isMyTurn()){const nc=pickedCard();for(let k=0;k<=hand.length;k++){inner+=k===u.pos?cardHTML(nc,'ins',`data-a="slot" data-i="${k}"`):`<button class="slot" data-a="slot" data-i="${k}" aria-label="แทรกตำแหน่ง ${k+1}">✚</button>`;if(k<hand.length)inner+=cardHTML(hand[k],'');}}
+ else{const h=workHand();const sel=u.sel;const hl=highlightSet(V,h);const can=isMyTurn()&&(u.mode==='idle'||u.mode==='rsSel');
+  inner=h.map((c,k)=>{const cls=[];if(sel&&k>=sel.s&&k<=sel.e)cls.push('sel');if(hl.has(k))cls.push('play');if(u.mode==='rsSel'&&k===u.pos)cls.push('ins');return cardHTML(c,cls.join(' '),can?`data-a="card" data-i="${k}"`:'');}).join('');}
+ return `<div class="handHead"><span>🎴 มือของคุณ ${hand.length} ใบ (ลำดับซ้าย→ขวา ห้ามสลับ)</span><span>เลขใหญ่ด้านบน = เลขที่ใช้</span></div><div class="handWrap"><div class="hand">${inner}</div></div>`;}
+function roundEndHTML(V){const R=V.result;if(!R)return '';const nm=i=>V.players[i]?esc(V.players[i].name):'';
+ const why=R.reason==='empty'?`🎉 ${nm(R.seat)} เล่าจนการ์ดในมือหมด!`:R.reason==='unbeaten'?`👑 ทุกคนเลือกชวนตัวละครแทนการแซง — ฉากของ ${nm(R.exempt)} ไม่มีใครแซงได้`:`🕯️ ${nm(R.seat)} เล่าฉากไม่ได้และไม่มีเหรียญชวนเหลือ — ฉากของ ${nm(R.exempt)} ยืนหยัด`;
+ const rows=R.rows.map((r,i)=>`<tr class="${r.ex?'win':''}"><td>${AV[i]} ${nm(i)}</td><td>+${r.captured}</td><td>+${r.chips}</td><td>${r.ex?`${r.hand} (ยกเว้น)`:(r.pen?'−'+r.pen:'0')}</td><td><b>${r.pts}</b></td><td>${r.total}</td></tr>`).join('');
+ const btn=V.me===0?`<button class="btn green" data-a="next">${R.last?'🏆 ดูผลสุดท้าย':'➜ เริ่มรอบถัดไป'}</button>`:'<p class="note">⏳ รอโฮสต์เริ่มรอบถัดไป…</p>';
+ return `<div class="ov"><div class="panel"><h2>📕 จบรอบที่ ${R.round}</h2><p class="center">${why}</p><table class="tbl"><tr><th>ผู้เล่น</th><th>📕 ยึด</th><th>🪙 เหรียญ</th><th>🃏 หักในมือ</th><th>รอบนี้</th><th>รวม</th></tr>${rows}</table><p class="note">${V.n===2?'2 คน: การ์ดที่ยึด +1 · เหรียญชวนที่ยังไม่ใช้ +1 · การ์ดในมือ −1':'การ์ดที่ยึด +1 · เหรียญชวน +1 · การ์ดในมือ −1'} (ยกเว้นผู้ที่มือหมด หรือเจ้าของฉากที่ไม่มีใครแซง) · การ์ดที่ค้างบนเวทีไม่นับคะแนน</p><div class="center">${btn}</div></div></div>`;}
+function gameEndHTML(V){const ws=winnersOf(V.players);const order=V.players.map((p,i)=>i).sort((a,b)=>V.players[b].total-V.players[a].total);const iWin=ws.includes(V.me);
+ return `<div class="ov"><div class="panel"><h2>${iWin?'🏆 ชัยชนะแห่งนิทาน!':'📖 ปิดตำนาน'}</h2><p class="center">${ws.length>1?'เสมอกัน! '+ws.map(i=>esc(V.players[i].name)).join(' และ ')+' ครองชัยร่วมกัน':'👑 '+esc(V.players[ws[0]].name)+' คือยอดนักเล่านิทาน!'}</p>
+ <table class="tbl"><tr><th>อันดับ</th><th>ผู้เล่น</th>${V.players[0].hist.map((_,r)=>`<th>ร.${r+1}</th>`).join('')}<th>รวม</th></tr>${order.map((i,k)=>`<tr class="${ws.includes(i)?'win':''}"><td>${ws.includes(i)?'👑':k+1}</td><td>${esc(V.players[i].name)}</td>${V.players[i].hist.map(x=>`<td>${x}</td>`).join('')}<td><b>${V.players[i].total}</b></td></tr>`).join('')}</table>
+ <div class="row" style="justify-content:center;margin-top:12px">${App.mode==='solo'?'<button class="btn green" data-a="again">🔁 เล่นอีกครั้ง</button>':''}<button class="btn" data-a="leaveYes">🏠 เมนูหลัก</button></div></div></div>`;}
+function vGame(){const V=App.view;if(!V)return vConnecting();
+ let h=`<div class="game"><div class="gbar"><span class="t">นิทานกริมม์</span><span class="rd">รอบ ${V.round}/${V.totalRounds}</span>${App.mode!=='solo'?`<span class="code">${esc(App.code)}</span>`:''}${App.mode==='guest'&&!App.connected?'<span class="warn">⚡ กำลังเชื่อมต่อใหม่…</span>':''}<div class="r"><button class="ib" data-a="music" title="เพลง">${Snd.musicOn?'🎵':'🔇'}</button><button class="ib" data-a="rules" title="กติกา">📜</button><button class="ib" data-a="log" title="บันทึก">🗒️</button><button class="ib" data-a="leaveGame" title="ออก">🚪</button></div></div>`;
+ h+=`<div class="players">${V.players.map((p,i)=>plHTML(V,p,i)).join('')}</div>`;
+ h+=`<div class="stage">${stageHTML(V)}</div>`;
+ h+=`<div class="info">${infoHTML(V)}</div><div class="actions">${actionsHTML(V)}</div>`;
+ h+=handHTML(V)+'</div>';
+ if(V.phase==='roundEnd')h+=roundEndHTML(V);else if(V.phase==='gameEnd')h+=gameEndHTML(V);
+ return h;}
+function vWorld(){return `<div class="scroll"><div class="panel"><h2>📖 โลกแห่งนิทาน</h2>
+ <p>ณ ดินแดนที่ป่ามืดทอดยาวจรดปราสาทใต้แสงจันทร์ มีหนังสือนิทานโบราณเล่มหนึ่งที่หน้ากระดาษยังว่างเปล่า ตำนานกล่าวว่าใครเรียงตัวละครให้กลายเป็นฉากที่งดงามที่สุด จะได้จารึกชื่อไว้บนปกหนังสือเล่มนั้นตลอดกาล</p>
+ <p>คุณคือ<b>นักเล่านิทาน</b>ผู้แข่งขันกับนักเล่าคนอื่น ๆ ทั้งหนูน้อยหมวกแดง หมาป่าเจ้าเล่ห์ สโนว์ไวท์ คนแคระทั้งเจ็ด ซินเดอเรลล่า แม่มดบ้านขนมหวาน ราพันเซล เจ้าชายกบ รัมเปิลสติลสกิน เจ้าหญิงนิทรา และนายพรานต้องมนตร์ ต่างรอให้คุณเรียกขึ้นเวที</p>
+ <p>แต่ตัวละครในมือของนักเล่าจะยืนเรียงตามโชคชะตาเสมอ ไม่มีใครสลับที่กันได้ คุณทำได้เพียง<b>ชวน</b>ตัวละครจากฉากของคู่แข่งมาแทรกเข้าแถว เพื่อสร้างฉากที่ยิ่งใหญ่กว่าเดิม</p>
+ <h3>🎴 การ์ดทั้ง 45 ใบ</h3><p class="note">ทุกใบมีคู่เลข 1–10 ที่ไม่ซ้ำกัน เลขบนคือเลขที่ใช้ เลขกลับหัวด้านล่างคืออีกด้านของการ์ด</p>
+ <div class="gallery">${CARDS.map(c=>`<div>${cardHTML(mk(c.id,false),'big')}<div class="cap">${META[c.id][0]}<br><b>${c.a} / ${c.b}</b></div></div>`).join('')}</div>
+ <div class="center" style="margin-top:12px"><button class="btn ghost" data-a="menu">← กลับ</button></div></div></div>`;}
+function rulesHTML(){return `<h2>📜 กติกา นิทานกริมม์</h2>
+<p>เหล่านักเล่านิทานแข่งกันเรียงตัวละครในมือให้กลายเป็น “ฉาก” ที่ยิ่งใหญ่กว่าเดิม ใครสะสมคะแนนได้มากที่สุดเมื่อจบทุกรอบคือผู้ชนะ</p>
+<details open><summary>🎴 การ์ดเลขคู่ 45 ใบ</summary><p>การ์ดแต่ละใบมีเลขสองปลาย (บน/ล่าง) เป็นคู่เลขที่ต่างกันจาก 1–10 ครบทุกคู่ ใบละหนึ่งคู่ไม่ซ้ำกัน <b>เลขใหญ่ด้านบน</b>คือเลขที่ใช้งาน ส่วนเลขเล็กกลับหัวด้านล่างคือเลขอีกด้าน</p></details>
+<details><summary>🧺 การเตรียมเกม</summary><table class="tbl"><tr><th>ผู้เล่น</th><th>นำออก</th><th>การ์ด/คน</th><th>รอบ</th></tr><tr><td>2</td><td>การ์ด 9/10</td><td>11</td><td>2</td></tr><tr><td>3</td><td>การ์ดที่มีเลข 10 ทั้ง 9 ใบ</td><td>12</td><td>3</td></tr><tr><td>4</td><td>การ์ด 9/10</td><td>11</td><td>4</td></tr><tr><td>5</td><td>ไม่นำออก (ครบ 45 ใบ)</td><td>9</td><td>5</td></tr></table><p>สับการ์ดและสุ่มทิศทางทุกใบ แจกให้ทุกคน ผู้เริ่มเล่นเวียนไปทุกรอบ · เกม 2 คน: รอบแรกใช้ 22 ใบ อีก 22 ใบที่แยกไว้ใช้ในรอบที่สอง</p></details>
+<details><summary>🔄 การหมุนมือ & ข้อห้ามสำคัญ</summary><ul><li>ก่อนเริ่มรอบ แต่ละคนเลือก<b>หมุนมือทั้งหมดได้ 1 ครั้ง</b> (ลำดับกลับด้าน และเลขบน–ล่างของทุกใบสลับกัน)</li><li>เมื่อรอบเริ่มแล้ว <b>ห้ามสลับลำดับการ์ดในมือ</b> ห้ามพลิกการ์ดทีละใบ และห้ามหมุนมืออีก</li><li>มีเพียงการ์ดที่ “ชวน” มาใหม่เท่านั้นที่เลือกทิศทางและแทรกตรงไหนก็ได้</li></ul></details>
+<details><summary>📜 เล่าฉาก</summary><p>เล่นการ์ด 1 ใบ (ตำแหน่งใดก็ได้) หรือหลายใบที่<b>อยู่ติดกัน</b>ในมือ ซึ่งต้องเป็น</p><ul><li><b>ชุดเลขเหมือน</b> — ทุกใบเลขเดียวกัน เช่น 7-7-7</li><li><b>ชุดเลขเรียง</b> — เลขต่อเนื่อง ขึ้นหรือลง เช่น 3-4-5 หรือ 9-8-7</li></ul><p>ถ้าเวทีว่าง เล่าชุดใดก็ได้ ถ้ามีฉากบนเวที ฉากใหม่ต้องแข็งแกร่งกว่า แล้ว<b>ยึด</b>การ์ดฉากเดิมมาคว่ำไว้ (ใบละ 1 คะแนน) ถ้าเล่าจนมือหมด รอบจบทันที</p></details>
+<details><summary>⚖️ ความแข็งแกร่งของฉาก</summary><ol><li>จำนวนใบมากกว่า ชนะเสมอ</li><li>จำนวนใบเท่ากัน — ชุดเลขเหมือนชนะชุดเลขเรียง</li><li>ประเภทเดียวกัน — ชุดที่มี<b>เลขต่ำสุด</b>สูงกว่าชนะ</li></ol><p><b>เสมอกัน ไม่ถือว่าชนะ</b></p></details>
+<details><summary>🔍 ชวนตัวละคร</summary><ul><li>หยิบการ์ด<b>ปลายซ้ายหรือปลายขวา</b>ของฉากบนเวที 1 ใบ (ตรงกลางไม่ได้)</li><li>เลือกทิศทางการ์ดนั้น แล้วแทรกในตำแหน่งใดก็ได้ของมือ โดยการ์ดเดิมไม่ขยับลำดับ</li><li>3–5 คน: เจ้าของฉากได้รับ<b>เหรียญชวน 1 เหรียญ</b> (1 คะแนน)</li><li>การ์ดที่เหลือยังเป็นฉากของเจ้าของเดิม ถ้าหมด เวทีจะว่าง และคนถัดไปเล่าฉากใดก็ได้</li></ul></details>
+<details><summary>✨ ชวนแล้วเล่า (3–5 คน)</summary><p>ใช้ได้<b>คนละ 1 ครั้งต่อรอบ</b>: ชวนการ์ดจากปลายฉาก แทรกเข้ามือ แล้วเล่าฉากทันทีด้วยมือใหม่ ฉากที่เล่าต้องชนะการ์ดที่เหลืออยู่บนเวที (ถ้ามี) และต้องเป็นการ์ดที่ติดกัน ตรานี้ไม่มีคะแนน</p></details>
+<details><summary>🏁 การจบรอบ (3–5 คน)</summary><ul><li>มีผู้เล่นเล่าฉากจนการ์ดในมือหมด หรือ</li><li>ผู้เล่นอื่น<b>ทุกคน</b>เลือกชวนตัวละครแทนการแซงฉากล่าสุด — เจ้าของฉากนั้นไม่ถูกหักคะแนนการ์ดในมือ</li></ul></details>
+<details><summary>⭐ การนับคะแนน</summary><ul><li>+1 ต่อการ์ดที่ยึดได้</li><li>+1 ต่อเหรียญชวน</li><li>−1 ต่อการ์ดที่เหลือในมือ (ยกเว้นผู้ที่มือหมด หรือเจ้าของฉากที่ไม่มีใครแซง)</li><li>การ์ดที่ค้างบนเวทีไม่นับ · ตรา “ชวนแล้วเล่า” ไม่มีคะแนน</li></ul><p>รวมคะแนนทุกรอบ คะแนนสูงสุดชนะ ถ้าเสมอกันครองชัยร่วมกัน</p></details>
+<details><summary>👥 กติกาพิเศษ 2 คน</summary><ul><li>เล่น 2 รอบ เริ่มรอบละ 11 ใบ และ<b>เหรียญชวนคนละ 3 เหรียญ</b>ทุกรอบ ไม่มี “ชวนแล้วเล่า”</li><li>ผู้เริ่มต้องเล่าฉาก</li><li>ชวนตัวละครต้อง<b>จ่ายเหรียญของตัวเอง</b>ไว้กองกลาง คู่แข่งไม่ได้เหรียญ</li><li>หลังชวน ยังเป็นตาเดิมต่อไป จนกว่าจะเล่าฉาก หรือไม่มีเหรียญให้ชวน</li><li>รอบจบเมื่อมีคนมือหมด หรือมีคนเล่าฉากไม่ได้และไม่มีเหรียญเหลือ</li><li>คะแนน: การ์ดที่ยึด +1 · เหรียญที่ยังไม่ใช้ +1 · การ์ดในมือ −1 (ยกเว้นเจ้าของฉากที่ยืนหยัด หรือคนที่มือหมด)</li></ul></details>
+<details><summary>🕹️ วิธีควบคุม</summary><ul><li>แตะการ์ดในมือเพื่อเลือก แตะการ์ดข้างเคียงเพื่อขยายกลุ่ม แตะการ์ดปลายกลุ่มเพื่อลด</li><li>การ์ดขอบเขียว = ส่วนหนึ่งของชุดที่เล่าได้ตอนนี้</li><li>ชวน: กดปุ่ม → เลือกปลายฉาก → หมุนการ์ด → แตะช่อง ✚ → ยืนยัน</li></ul></details>`;}
+function logHTML(){const V=App.view;return `<h2>🗒️ บันทึกนิทาน</h2>${V&&V.log.length?V.log.slice().reverse().map(l=>`<div class="tres">${esc(l)}</div>`).join(''):'<p class="center">ยังไม่มีบันทึก</p>'}`;}
+function vTests(){const T=App.tests;if(!T)return `<div class="scroll"><div class="panel center"><h2>🧪 กำลังทดสอบ…</h2><p>กำลังตรวจกติกาและจำลองเกมด้วยบอท อาจใช้เวลาหลายวินาที</p></div></div>`;
+ const pass=T.filter(t=>t.ok===true).length,fail=T.filter(t=>t.ok===false).length,inf=T.filter(t=>t.ok===null).length;
+ return `<div class="scroll"><div class="panel"><h2>🧪 ผลการทดสอบระบบเกม</h2><p class="center"><b>✅ ผ่าน ${pass}</b> · <b>❌ ไม่ผ่าน ${fail}</b> · ℹ️ ต้องทดสอบด้วยตนเอง ${inf}</p>${T.map(t=>`<div class="tres">${t.ok===true?'✅':t.ok===false?'❌':'ℹ️'} <b>${t.no}. ${esc(t.name)}</b>${t.info?`<br><small>${esc(t.info)}</small>`:''}</div>`).join('')}<div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn ghost" data-a="menu">← กลับ</button><button class="btn green" data-a="goTests">🔁 ทดสอบอีกครั้ง</button></div></div></div>`;}
+
+/* ================= Self tests ================= */
+const cfgN=n=>Array.from({length:n},(_,i)=>({name:'P'+(i+1)}));
+function simMatch(n,diffs){const S=Engine.newMatch(Array.from({length:n},(_,i)=>({name:'B'+i,bot:true,diff:Array.isArray(diffs)?diffs[i]:diffs})));Engine.startRound(S);
+ const dealt={2:22,3:36,4:44,5:45}[n];let steps=0,rec=0;
+ while(S.phase!=='gameEnd'){if(++steps>30000)throw new Error('เกมไม่จบภายในจำนวนตาที่กำหนด');
+  if(S.phase==='orient'){S.players.forEach((p,i)=>{if(!p.oriented){const r=Engine.act(S,i,{type:'orient',flip:botOrient(p)});if(!r.ok)throw new Error(r.err);}});continue;}
+  if(S.phase==='roundEnd'){const r=Engine.act(S,0,{type:'next'});if(!r.ok)throw new Error(r.err);rec=0;continue;}
+  const seat=S.turn,a=botDecide(S,seat);const r=Engine.act(S,seat,a);if(!r.ok)throw new Error(`บอท (${n} คน) ทำผิดกติกา: ${r.err}`);
+  if(n>2&&(a.type==='recruit'||a.type==='rs'))rec++;
+  const ids=[];S.players.forEach(p=>p.hand.forEach(c=>ids.push(c.id)));S.active.cards.forEach(c=>ids.push(c.id));
+  if(new Set(ids).size!==ids.length)throw new Error('พบการ์ดซ้ำ');
+  if(ids.length+S.players.reduce((s,p)=>s+p.captured,0)!==dealt)throw new Error('จำนวนการ์ดหาย/เกิน');
+  const ch=S.players.reduce((s,p)=>s+p.chips,0);if(n>2?ch!==rec:ch+S.center!==6)throw new Error('จำนวนเหรียญชวนไม่ถูกต้อง');
+  if(S.players.some(p=>p.chips<0))throw new Error('เหรียญติดลบ');}
+ return {steps,totals:S.players.map(p=>p.total)};}
+function runTests(){const out=[];const A=(c,m)=>{if(!c)throw new Error(m||'เงื่อนไขไม่เป็นจริง');};
+ const C=(t,o)=>({id:idOf(t,o),t,o});
+ const ST=(n,hands,turn=0)=>{const S=Engine.newMatch(cfgN(n));S.round=1;S.phase='play';S.turn=turn;S.start=turn;S.players.forEach((p,i)=>{p.hand=(hands[i]||[[1,2]]).map(([t,o])=>C(t,o));p.oriented=true;p.chips=n===2?3:0;});return S;};
+ const setA=(S,cards,owner)=>{S.active={cards:cards.map(([t,o])=>C(t,o)),owner};};
+ const T=(no,name,fn)=>{try{const r=fn();out.push({no,name,ok:true,info:typeof r==='string'?r:''});}catch(e){out.push({no,name,ok:false,info:e.message});}};
+ const I=(no,name,info)=>out.push({no,name,ok:null,info});
+ T(1,'การ์ด 45 ใบ คู่เลขไม่ซ้ำ',()=>{A(CARDS.length===45,'จำนวนไม่ใช่ 45');A(new Set(CARDS.map(c=>c.a*100+c.b)).size===45,'คู่ซ้ำ');A(CARDS.every(c=>c.a<c.b&&c.a>=1&&c.b<=10),'เลขไม่ถูกต้อง');A(META.length===45);A(new Set(META.map(m=>m[0])).size===45,'ชื่อซ้ำ');CARDS.forEach(c=>A(artURL(c.id).length>500,'สร้างภาพการ์ด '+c.id+' ไม่ได้'));return '45 ใบ · ทุกคู่ 1–10 ไม่ซ้ำ · มีภาพครบ';});
+ T(2,'นำการ์ดออกตามจำนวนผู้เล่น',()=>{const has=(d,a,b)=>d.includes(idOf(a,b));const d2=deckFor(2),d3=deckFor(3),d4=deckFor(4),d5=deckFor(5);A(d2.length===44&&!has(d2,9,10),'2 คน');A(d3.length===36&&d3.every(i=>CARDS[i].b!==10),'3 คน');A(d4.length===44&&!has(d4,9,10),'4 คน');A(d5.length===45,'5 คน');return '2:44 · 3:36 · 4:44 · 5:45 ใบ';});
+ T(3,'จำนวนการ์ดเริ่มต้นในมือ',()=>{[2,3,4,5].forEach(n=>{const S=Engine.newMatch(cfgN(n));Engine.startRound(S);const per={2:11,3:12,4:11,5:9}[n];A(S.players.every(p=>p.hand.length===per),n+' คน');const ids=S.players.flatMap(p=>p.hand.map(c=>c.id));A(new Set(ids).size===ids.length,'การ์ดซ้ำ');const dk=deckFor(n);A(ids.every(i=>dk.includes(i)),'แจกการ์ดที่ถูกนำออก');A(S.players.every(p=>p.hand.every(c=>{const k=CARDS[c.id];return (c.t===k.a&&c.o===k.b)||(c.t===k.b&&c.o===k.a);})),'เลขการ์ดผิด');if(n===2)A(S.setAside.length===22,'แยกไว้ 22 ใบ');});return '2:11 · 3:12 · 4:11 · 5:9 ใบต่อคน';});
+ T(4,'สุ่มทิศทาง + หมุนมือได้ครั้งเดียว',()=>{const S=Engine.newMatch(cfgN(3));Engine.startRound(S);A(S.phase==='orient');const fl=S.players.flatMap(p=>p.hand.map(c=>c.t>c.o));A(fl.some(x=>x)&&fl.some(x=>!x),'ทิศทางไม่ถูกสุ่ม');const exp=JSON.stringify(flipHand(S.players[0].hand));A(!Engine.act(S,0,{type:'show',s:0,len:1}).ok,'เล่าได้ก่อนเลือกทิศทาง');A(Engine.act(S,0,{type:'orient',flip:true}).ok);A(JSON.stringify(S.players[0].hand)===exp,'หมุนมือไม่ถูกต้อง');A(!Engine.act(S,0,{type:'orient',flip:true}).ok,'หมุนซ้ำได้');Engine.act(S,1,{type:'orient',flip:false});Engine.act(S,2,{type:'orient',flip:false});A(S.phase==='play');A(!Engine.act(S,S.turn,{type:'orient',flip:true}).ok,'หมุนระหว่างรอบได้');});
+ T(5,'ห้ามสลับลำดับ / ห้ามพลิกทีละใบ',()=>{const S=ST(3,[[[1,2],[3,4],[5,6]]]);setA(S,[[7,1],[8,1]],1);const h0=JSON.stringify(S.players[0].hand);['swap','move','flip','reorder','sort'].forEach(t=>A(!Engine.act(S,0,{type:t,from:0,to:2,i:0}).ok,t+' ผ่าน'));A(JSON.stringify(S.players[0].hand)===h0,'มือเปลี่ยน');A(Engine.act(S,0,{type:'recruit',end:'L',flip:false,pos:1}).ok);const ids=S.players[0].hand.map(c=>c.id);A(ids[0]===idOf(1,2)&&ids[2]===idOf(3,4)&&ids[3]===idOf(5,6),'ลำดับเดิมเปลี่ยน');A(S.players[0].hand[2].t===3,'ทิศทางเดิมเปลี่ยน');});
+ T(6,'เล่าการ์ดเดี่ยวจากตำแหน่งใดก็ได้',()=>{const S=ST(3,[[[3,1],[7,2],[5,4]]]);A(Engine.act(S,0,{type:'show',s:1,len:1}).ok);A(S.active.cards[0].t===7&&S.active.owner===0);A(S.players[0].hand.map(c=>c.t).join()==='3,5');A(S.turn===1);});
+ T(7,'ชุดเลขเหมือน (ต้องติดกัน)',()=>{let S=ST(3,[[[5,1],[5,2],[5,3],[2,9]]]);A(Engine.act(S,0,{type:'show',s:0,len:3}).ok);const an=comboOf(S.active.cards);A(an.n===3&&an.type===1&&an.low===5);S=ST(3,[[[5,1],[2,9],[5,2]]]);A(!Engine.act(S,0,{type:'show',s:0,len:3}).ok,'การ์ดคั่นกลางแต่ผ่าน');A(!Engine.act(S,0,{type:'show',s:2,len:2}).ok,'ช่วงเกินมือ');});
+ T(8,'ชุดเลขเรียงขึ้น',()=>{const S=ST(3,[[[3,1],[4,1],[5,1],[9,1]]]);A(Engine.act(S,0,{type:'show',s:0,len:3}).ok);const an=comboOf(S.active.cards);A(an.type===0&&an.low===3&&an.n===3);});
+ T(9,'ชุดเลขเรียงลง',()=>{let S=ST(3,[[[6,1],[5,1],[4,1]]]);A(Engine.act(S,0,{type:'show',s:0,len:3}).ok);A(comboOf(S.active.cards).low===4);S=ST(3,[[[3,1],[5,1],[4,1]]]);A(!Engine.act(S,0,{type:'show',s:0,len:3}).ok,'3-5-4 ผ่าน');S=ST(3,[[[3,1],[4,1],[6,1]]]);A(!Engine.act(S,0,{type:'show',s:0,len:3}).ok,'3-4-6 ผ่าน');});
+ T(10,'ลำดับความแข็งแกร่ง',()=>{A(beats({n:2,type:0,low:1},{n:1,type:1,low:10}),'จำนวนใบ');A(beats({n:3,type:1,low:1},{n:3,type:0,low:8}),'ชุดเหมือน > ชุดเรียง');A(!beats({n:3,type:0,low:8},{n:3,type:1,low:1}));A(beats({n:2,type:1,low:6},{n:2,type:1,low:5}),'เลขต่ำสุด');A(beats({n:2,type:0,low:6},{n:2,type:0,low:5}));
+  const S=ST(3,[[[8,1],[9,1],[2,1],[2,3]]]);setA(S,[[5,1],[5,2]],2);A(!Engine.act(S,0,{type:'show',s:0,len:2}).ok,'ชุดเรียงชนะชุดเหมือน');A(Engine.act(S,0,{type:'show',s:2,len:2}).ok);A(S.players[0].captured===2&&S.active.owner===0,'ยึดการ์ดไม่ถูกต้อง');});
+ T(11,'เสมอไม่ถือว่าชนะ',()=>{let S=ST(3,[[[5,1],[4,1],[3,1]]]);setA(S,[[3,2],[4,2],[5,2]],1);A(!Engine.act(S,0,{type:'show',s:0,len:3}).ok,'ชุดเรียงเสมอ');S=ST(3,[[[6,1],[6,2]]]);setA(S,[[6,3],[6,4]],1);A(!Engine.act(S,0,{type:'show',s:0,len:2}).ok,'ชุดเหมือนเสมอ');S=ST(3,[[[7,1]]]);setA(S,[[7,2]],1);A(!Engine.act(S,0,{type:'show',s:0,len:1}).ok,'เดี่ยวเสมอ');});
+ T(12,'ชวนจากปลายซ้าย',()=>{const S=ST(3,[[[9,8]]]);setA(S,[[2,1],[3,1],[4,1]],1);A(Engine.act(S,0,{type:'recruit',end:'L',flip:false,pos:0}).ok);A(S.players[0].hand[0].t===2&&S.players[0].hand.length===2);A(S.active.cards.map(c=>c.t).join()==='3,4'&&S.active.owner===1);});
+ T(13,'ชวนจากปลายขวา',()=>{const S=ST(3,[[[9,8]]]);setA(S,[[2,1],[3,1],[4,1]],1);A(Engine.act(S,0,{type:'recruit',end:'R',flip:false,pos:1}).ok);A(S.players[0].hand[1].t===4);A(S.active.cards.map(c=>c.t).join()==='2,3');});
+ T(14,'หมุนและแทรกการ์ดที่ชวน',()=>{const S=ST(3,[[[1,2],[3,4],[5,6]]]);setA(S,[[7,9],[8,9]],2);A(!Engine.act(S,0,{type:'recruit',end:'R',flip:true,pos:4}).ok,'ตำแหน่งเกินมือ');A(Engine.act(S,0,{type:'recruit',end:'R',flip:true,pos:2}).ok);const h=S.players[0].hand;A(h.map(c=>c.t).join()==='1,3,9,5','ตำแหน่ง/ทิศทางผิด');A(h[2].o===8);});
+ T(15,'เหรียญชวนให้เจ้าของฉาก + ห้ามชวนตรงกลาง',()=>{const S=ST(4,[[[9,8]]]);setA(S,[[2,1],[3,1],[4,1]],2);A(!Engine.act(S,0,{type:'recruit',end:'M',flip:false,pos:0}).ok,'ชวนตรงกลางได้');A(!Engine.act(S,0,{type:'recruit',end:1,flip:false,pos:0}).ok);A(Engine.act(S,0,{type:'recruit',end:'L',flip:false,pos:0}).ok);A(S.players[2].chips===1&&S.players[0].chips===0&&S.players[1].chips===0&&S.players[3].chips===0,'เหรียญผิดคน');});
+ T(16,'ชวนแล้วเล่า ครั้งเดียวต่อรอบ',()=>{const S=ST(3,[[[4,3],[9,1],[8,2],[8,3]]]);setA(S,[[4,1],[4,2]],2);A(Engine.act(S,0,{type:'rs',end:'L',flip:false,pos:1,s:0,len:2}).ok);const P=S.players[0];A(P.ssUsed&&P.captured===1&&S.players[2].chips===1,'ผลลัพธ์ไม่ถูกต้อง');A(S.active.owner===0&&S.active.cards.map(c=>c.t).join()==='4,4');A(P.hand.map(c=>c.t).join()==='9,8,8');S.turn=0;setA(S,[[1,5]],1);A(!Engine.act(S,0,{type:'rs',end:'L',flip:false,pos:0,s:1,len:2}).ok,'ใช้ซ้ำได้');
+  const S2=ST(3,[[[2,3]]]);setA(S2,[[5,1],[5,2]],1);const snap=JSON.stringify(S2);A(!Engine.act(S2,0,{type:'rs',end:'L',flip:false,pos:0,s:0,len:1}).ok,'เสมอแต่ผ่าน');A(JSON.stringify(S2)===snap,'สถานะเปลี่ยนทั้งที่ไม่ผ่าน');
+  const S3=ST(2,[[[4,3]]]);setA(S3,[[4,1]],1);A(!Engine.act(S3,0,{type:'rs',end:'L',flip:false,pos:0,s:0,len:2}).ok,'2 คนใช้ได้');});
+ T(17,'จบรอบเมื่อมือหมด',()=>{const S=ST(3,[[[5,1]],[[1,3],[2,4]],[[3,7]]]);setA(S,[[2,6]],1);A(Engine.act(S,0,{type:'show',s:0,len:1}).ok);A(S.phase==='roundEnd'&&S.result.reason==='empty'&&S.result.exempt===0);A(S.players[0].captured===1);const r=S.result.rows;A(r[0].pen===0&&r[1].pen===2&&r[2].pen===1);});
+ const unbeaten=()=>{const S=ST(3,[[[5,1],[5,2],[5,3],[1,2]],[[9,8]],[[7,6]]]);A(Engine.act(S,0,{type:'show',s:0,len:3}).ok);A(Engine.act(S,1,{type:'recruit',end:'L',flip:false,pos:0}).ok);A(S.phase==='play','จบเร็วเกินไป');A(Engine.act(S,2,{type:'recruit',end:'R',flip:false,pos:1}).ok);return S;};
+ T(18,'จบรอบเมื่อทุกคนเลือกชวน',()=>{const S=unbeaten();A(S.phase==='roundEnd'&&S.result.reason==='unbeaten'&&S.result.exempt===0);A(S.active.cards.length===1);const S2=ST(3,[[[5,1],[5,2],[1,2]],[[9,8]],[[7,6]]]);Engine.act(S2,0,{type:'show',s:0,len:2});Engine.act(S2,1,{type:'recruit',end:'L',flip:false,pos:0});Engine.act(S2,2,{type:'recruit',end:'L',flip:false,pos:0});A(S2.phase==='play'&&!S2.active.cards.length&&S2.turn===0,'เวทีว่างไม่ควรจบรอบ');});
+ T(19,'เจ้าของฉากที่ไม่มีใครแซงไม่ถูกหัก',()=>{const r=unbeaten().result.rows;A(r[0].ex&&r[0].pen===0&&r[0].hand===1);A(r[0].pts===2,'ควรได้เหรียญชวน 2');A(r[1].pen===2&&r[2].pen===2);});
+ T(20,'คะแนนการ์ดที่ยึด / หักการ์ดในมือ',()=>{const S=ST(3,[[[5,1]],[[1,3],[2,4],[2,5],[2,6]],[[3,7]]]);S.players[0].captured=3;S.players[0].chips=2;S.players[1].captured=1;S.players[1].total=10;S.players[2].chips=4;A(Engine.act(S,0,{type:'show',s:0,len:1}).ok);const r=S.result.rows;A(r[0].pts===5,'p1');A(r[1].pts===-3&&r[1].total===7,'p2');A(r[2].pts===3,'p3');});
+ T(21,'คะแนนเหรียญชวน + สะสมข้ามรอบ + เสมอชนะร่วม',()=>{const S=ST(3,[[[5,1]],[[1,3]],[[3,7]]]);S.players[2].chips=4;S.players[2].total=6;Engine.act(S,0,{type:'show',s:0,len:1});A(S.players[2].total===9&&S.players[2].hist[0]===3);A(winnersOf([{total:5},{total:7},{total:7}]).join()==='1,2','เสมอต้องชนะร่วม');});
+ T(22,'2 คน: เหรียญชวน 3 เหรียญ ใช้ของตัวเอง',()=>{const S=Engine.newMatch(cfgN(2));Engine.startRound(S);A(S.players.every(p=>p.chips===3));A(S.totalRounds===2);const S2=ST(2,[[[9,8],[1,3]],[[2,4]]]);setA(S2,[[5,1],[6,1]],1);A(Engine.act(S2,0,{type:'recruit',end:'L',flip:false,pos:0}).ok);A(S2.players[0].chips===2&&S2.players[1].chips===3&&S2.center===1,'เหรียญผิดคน');const S3=ST(2,[[[5,1]],[[2,4]]]);A(!Engine.act(S3,0,{type:'recruit',end:'L',flip:false,pos:0}).ok,'ผู้เริ่มต้องเล่าฉาก');});
+ T(23,'2 คน: ชวนแล้วเล่นต่อในตาเดิม',()=>{const S=ST(2,[[[9,8],[1,3]],[[2,4]]]);setA(S,[[5,1],[6,1],[7,1]],1);A(Engine.act(S,0,{type:'recruit',end:'L',flip:false,pos:0}).ok);A(S.turn===0,'ตาเปลี่ยน');A(!Engine.act(S,1,{type:'show',s:0,len:1}).ok,'คู่แข่งเล่นแทรกได้');A(Engine.act(S,0,{type:'recruit',end:'L',flip:false,pos:0}).ok);A(S.turn===0&&S.players[0].chips===1);A(Engine.act(S,0,{type:'show',s:0,len:2}).ok);A(S.turn===1&&S.players[0].captured===1);});
+ T(24,'2 คน: การจบรอบ',()=>{let S=ST(2,[[[1,2],[3,2]],[[9,1],[9,2],[7,1]]],1);S.players[0].chips=0;A(Engine.act(S,1,{type:'show',s:0,len:2}).ok);A(S.phase==='roundEnd'&&S.result.reason==='stuck'&&S.result.exempt===1,'ควรจบแบบเล่าไม่ได้');let r=S.result.rows;A(r[1].pen===0&&r[1].pts===3&&r[0].pts===-2,'คะแนนผิด');
+  S=ST(2,[[[1,2]],[[9,1],[9,2],[7,1]]],1);S.players[0].chips=1;Engine.act(S,1,{type:'show',s:0,len:2});A(S.phase==='play'&&S.turn===0,'ยังมีเหรียญไม่ควรจบ');
+  S=ST(2,[[[5,1]],[[1,2],[3,4]]]);A(Engine.act(S,0,{type:'show',s:0,len:1}).ok);A(S.result.reason==='empty');r=S.result.rows;A(r[0].pts===3&&r[1].pts===1,'คะแนนมือหมด');});
+ T(25,'เวียนผู้เริ่มและจำนวนรอบ',()=>{[2,3,4,5].forEach(n=>{const S=Engine.newMatch(cfgN(n));S.first=1%n;const starts=[];Engine.startRound(S);let g=0;while(true){starts.push(S.start);A(S.turn===S.start);const aside=S.setAside.slice();S.phase='roundEnd';Engine.act(S,0,{type:'next'});if(S.phase==='gameEnd')break;if(n===2){const ids=S.players.flatMap(p=>p.hand.map(c=>c.id)).sort((a,b)=>a-b);A(JSON.stringify(ids)===JSON.stringify(aside.sort((a,b)=>a-b)),'รอบสองไม่ได้ใช้การ์ดที่แยกไว้');A(S.players.every(p=>p.chips===3),'รอบสองต้องได้ 3 เหรียญ');}if(++g>10)throw new Error('วนไม่จบ');}A(starts.length===(n===2?2:n),n+' คน: จำนวนรอบผิด');A(new Set(starts).size===starts.length,'ผู้เริ่มซ้ำ');});return '2 คน 2 รอบ · 3–5 คน เท่าจำนวนผู้เล่น';});
+ T(26,'บอท: จำลองเกมเต็ม 12 แมตช์',()=>{let tot=0;[2,3,4,5].forEach(n=>['easy','normal','hard'].forEach(d=>{tot+=simMatch(n,d).steps;}));return `ครบ 12 แมตช์ (2–5 คน × 3 ระดับ) ไม่มีการกระทำผิดกติกา การ์ดและเหรียญครบทุกตา (${tot} ขั้น)`;});
+ try{let hs=0,es=0;const N=6;for(let k=0;k<N;k++){const r=simMatch(3,['hard','easy','easy']);hs+=r.totals[0];es+=(r.totals[1]+r.totals[2])/2;}I('26b','ความเก่งบอท (ข้อมูลอ้างอิง)',`บอทยากเฉลี่ย ${(hs/N).toFixed(1)} คะแนน vs บอทง่ายเฉลี่ย ${(es/N).toFixed(1)} คะแนน (${N} แมตช์ 3 คน) — คุณภาพการเล่นควรประเมินด้วยการเล่นจริง`);}catch(e){out.push({no:'26b',name:'ความเก่งบอท',ok:false,info:e.message});}
+ T(27,'ออนไลน์: ซ่อนมือ / กันคำสั่งซ้ำ / กันเล่นผิดตา',()=>{const S=Engine.newMatch(cfgN(3));Engine.startRound(S);const v=viewFor(S,1);A(v.players[0].hand===null&&v.players[2].hand===null&&Array.isArray(v.players[1].hand),'มือคนอื่นไม่ถูกซ่อน');A(v.players[0].handCount===12);A(typeof v.setAside==='number');
+  S.players.forEach((_,i)=>guardedApply(S,i,{type:'orient',flip:false}));A(S.phase==='play');const seat=S.turn,mv=S.moves;A(guardedApply(S,seat,{type:'show',s:0,len:1,mv}).ok);A(!guardedApply(S,seat,{type:'show',s:0,len:1,mv}).ok,'คำสั่งซ้ำผ่าน');A(!guardedApply(S,(seat+2)%3,{type:'recruit',end:'L',flip:false,pos:0,mv:S.moves}).ok,'เล่นผิดตาได้');A(guardedApply(S,(seat+1)%3,{type:'recruit',end:'L',flip:false,pos:0,mv:S.moves}).ok);return 'ตรวจตรรกะฝั่งโฮสต์แล้ว';});
+ I('27b','ออนไลน์จริง 2 อุปกรณ์ + กลับเข้าห้อง','ต้องทดสอบด้วยอุปกรณ์จริง 2 เครื่องขึ้นไป (ขึ้นกับเครือข่าย/เซิร์ฟเวอร์ PeerJS และ STUN/TURN)');
+ I(28,'มือถือแนวตั้ง / แนวนอน','ต้องทดสอบบนอุปกรณ์จริง — หมุนหน้าจอระหว่างเกมเพื่อตรวจว่าการ์ดไม่ซ้อนกันและอ่านง่าย');
+ return out;}
+
+/* ================= Actions ================= */
+function send(a){const V=App.view;if(!V)return;
+ if(App.mode==='guest'){if(!App.connected||!App.conn||!App.conn.open)return bad('ยังไม่ได้เชื่อมต่อกับโฮสต์ — กำลังเชื่อมต่อใหม่');if(App.pending)return;a.mv=V.moves;App.pending=true;try{App.conn.send({t:'act',a});}catch(e){App.pending=false;return bad('ส่งคำสั่งไม่สำเร็จ');}clearTimeout(App.pt);App.pt=setTimeout(()=>{App.pending=false;},5000);return;}
+ if(!App.S)return;a.mv=App.S.moves;const r=hostApply(App.mySeat,a);if(!r.ok)bad(r.err);}
+function tapCard(k){const u=App.ui;let r=u.sel;
+ if(!r)r={s:k,e:k};else if(k===r.s-1)r={s:k,e:r.e};else if(k===r.e+1)r={s:r.s,e:k};else if(k===r.s&&k===r.e)r=null;else if(k===r.s)r={s:r.s+1,e:r.e};else if(k===r.e)r={s:r.s,e:r.e-1};else r={s:k,e:k};
+ u.sel=r;Snd.sfx('tap');render();}
+function startRecruit(rs){const V=App.view;if(!isMyTurn())return;const P=V.players[V.me],ac=V.active.cards;
+ if(!ac.length)return bad('ยังไม่มีฉากบนเวที — ต้องเล่าฉากก่อน');if(rs&&(V.n===2||P.ssUsed))return bad('ใช้ “ชวนแล้วเล่า” ไม่ได้');if(V.n===2&&P.chips<=0)return bad('ไม่มีเหรียญชวนเหลือ');
+ const u=App.ui;u.rs=rs;u.sel=null;u.flip=false;u.pos=null;if(ac.length===1){u.end='L';u.mode='place';}else u.mode='end';Snd.sfx('tap');render();}
+function startSolo(){const s=App.setup;const nm=(App.name||'').trim().slice(0,16)||'นักเล่านิทาน';const bots=shuffle(BOTNAMES.slice()).slice(0,s.n-1);
+ const cfg=[{name:nm}].concat(bots.map(b=>({name:b,bot:true,diff:s.d})));
+ clearTimeout(App.botT);Object.assign(App,{mode:'solo',mySeat:0,code:'',lastEv:null,oround:-1,oflip:false,ui:freshUI(-1)});
+ App.S=Engine.newMatch(cfg);Engine.startRound(App.S);App.screen='game';closeModal();broadcast();scheduleBots();}
+function copyLink(){const code=App.mode==='host'?App.code:((App.lobbyView&&App.lobbyView.code)||App.code);const link=shareLink(code);
+ const fail=()=>toast('คัดลอกไม่สำเร็จ — กรุณาคัดลอกลิงก์ที่แสดงอยู่ด้วยตนเอง','bad');
+ try{if(navigator.share&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){navigator.share({title:'นิทานกริมม์ มหัศจรรย์พันเรื่อง',text:'มาเล่านิทานด้วยกัน! รหัสห้อง '+code,url:link}).catch(()=>{});return;}
+  navigator.clipboard.writeText(link).then(()=>toast('คัดลอกลิงก์เชิญแล้ว ✨'),fail);}catch(e){fail();}}
+function doAct(a,i){const u=App.ui,V=App.view;
+ switch(a){
+  case 'menu':App.screen='menu';closeModal();render();break;
+  case 'goSolo':App.screen='solo';render();break;
+  case 'goOnline':App.screen='online';render();break;
+  case 'goWorld':App.screen='world';render();break;
+  case 'goTests':App.screen='tests';App.tests=null;render();setTimeout(()=>{try{App.tests=runTests();}catch(e){App.tests=[{no:'!',name:'ระบบทดสอบขัดข้อง',ok:false,info:e.message}];}if(App.screen==='tests')render();},60);break;
+  case 'rules':openModal(rulesHTML());break;
+  case 'log':openModal(logHTML());break;
+  case 'closeModal':closeModal();break;
+  case 'music':Snd.toggle();render();break;
+  case 'setN':App.setup.n=+i;render();break;
+  case 'setD':App.setup.d=i;render();break;
+  case 'startSolo':case 'again':startSolo();break;
+  case 'create':hostCreate(null);break;
+  case 'resume':{const hs=hostSave();if(hs)hostCreate(hs);else{toast('ไม่พบห้องที่บันทึกไว้','bad');render();}break;}
+  case 'join':guestJoin();break;
+  case 'leaveNow':leave(false);break;
+  case 'copyLink':copyLink();break;
+  case 'addBot':{const L=App.lobby;if(!L||L.seats.length>=5)return;const used=L.seats.map(s=>s.name);const nm=BOTNAMES.find(b=>!used.includes(b))||('บอท '+L.seats.length);L.seats.push({name:nm,kind:'bot',diff:'normal'});sendLobby();render();break;}
+  case 'botDiff':{const s=App.lobby&&App.lobby.seats[+i];if(s&&s.kind==='bot'){s.diff={easy:'normal',normal:'hard',hard:'easy'}[s.diff];sendLobby();render();}break;}
+  case 'rmSeat':{const L=App.lobby;const s=L&&L.seats[+i];if(s&&s.kind==='bot'){L.seats.splice(+i,1);sendLobby();render();}break;}
+  case 'start':hostStart();break;
+  case 'leaveGame':openModal(`<h2>ออกจากเกม?</h2><p class="center">${App.mode==='host'?'ห้องจะถูกปิดสำหรับทุกคน':App.mode==='guest'?'คุณกลับเข้าห้องได้ด้วยชื่อและรหัสเดิม':'ความคืบหน้าของเกมนี้จะหายไป'}</p><div class="center"><button class="btn" data-a="leaveYes">🚪 ออกจากเกม</button></div>`);break;
+  case 'leaveYes':closeModal();leave(false);break;
+  case 'takeover':{if(App.mode!=='host'||!App.S)return;const p=App.S.players[+i];if(p&&p.remote&&!p.online){p.takeover=!p.takeover;toast(p.takeover?`🤖 บอทเล่นแทน ${p.name}`:`รอ ${p.name} กลับมา`);broadcast();scheduleBots();}break;}
+  case 'oflip':App.oflip=!App.oflip;Snd.sfx('tap');render();break;
+  case 'orientOk':send({type:'orient',flip:App.oflip});break;
+  case 'next':send({type:'next'});break;
+  case 'card':if(!isMyTurn()||(u.mode!=='idle'&&u.mode!=='rsSel'))return;tapCard(+i);break;
+  case 'clearSel':u.sel=null;render();break;
+  case 'show':{const si=selInfo();if(!si||!si.ok)return bad(si?si.msg:'กรุณาเลือกการ์ด');send({type:'show',s:u.sel.s,len:u.sel.e-u.sel.s+1});break;}
+  case 'recruit':startRecruit(false);break;
+  case 'rs':startRecruit(true);break;
+  case 'pickEnd':if(u.mode!=='end')return;u.end=i==='R'?'R':'L';u.mode='place';u.flip=false;u.pos=null;Snd.sfx('tap');render();break;
+  case 'flipNew':if(u.mode!=='place')return;u.flip=!u.flip;Snd.sfx('tap');render();break;
+  case 'slot':if(u.mode!=='place')return;u.pos=+i;Snd.sfx('tap');render();break;
+  case 'confirmRec':if(u.pos==null)return bad('กรุณาเลือกตำแหน่งแทรกการ์ด');send({type:'recruit',end:u.end,flip:u.flip,pos:u.pos});break;
+  case 'rsNext':if(u.pos==null)return bad('กรุณาเลือกตำแหน่งแทรกการ์ด');u.mode='rsSel';u.sel=null;render();break;
+  case 'rsBack':u.mode='place';u.sel=null;render();break;
+  case 'rsConfirm':{const si=selInfo();if(!si||!si.ok)return bad(si?si.msg:'กรุณาเลือกการ์ดที่จะเล่า');send({type:'rs',end:u.end,flip:u.flip,pos:u.pos,s:u.sel.s,len:u.sel.e-u.sel.s+1});break;}
+  case 'cancel':App.ui=freshUI(V?V.moves:-1);render();break;
+ }}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;Snd.init();try{doAct(t.dataset.a,t.dataset.i);}catch(err){console.error(err);toast('เกิดข้อผิดพลาด: '+err.message,'bad');}});
+document.addEventListener('input',e=>{if(e.target.id==='inName'){App.name=e.target.value;LS.set('gt_name',App.name);}if(e.target.id==='inCode'){App.joinCode=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='inCode')guestJoin();});
+document.addEventListener('pointerdown',()=>Snd.init(),{once:true});
+document.addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('resize',()=>{if(App.screen==='game')fitSizes();});
+addEventListener('error',e=>{if(e&&e.message&&!/Script error/i.test(e.message))console.warn(e.message);});
+
+/* ================= Init ================= */
+(function init(){try{const q=new URLSearchParams(location.search).get('room');if(q){App.joinCode=q.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);App.screen='online';}}catch(e){}render();})();
+</script>
+</body>
+</html>
